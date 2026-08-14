@@ -1,0 +1,76 @@
+<mvc:View xmlns:layout="sap.ui.layout" xmlns:f="sap.f" controllerName="vcpconfigprod.controller.DetailView"
+    xmlns:html="http://www.w3.org/1999/xhtml"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    
+    xmlns="sap.m">
+    <Page title="" >
+    <headerContent>
+            <Toolbar >
+             <Button icon="sap-icon://sys-cancel" text=""  press="onCloseDetailPage" ></Button>
+            </Toolbar>
+    </headerContent>
+  
+
+   
+   
+    <Panel id="LocPanelPPT" expandable="true">
+        <!-- <Text text="Locations" class="headerText" /> -->
+        <SearchField id="SearchforLocPPT" liveChange="onSearchForLoc" placeholder="Locations "/>
+        <Table id="LocTablePPT" mode="None" items="{path: '/aItems'}" growingScrollToLoad="true" growing="true" growingDirection="Downwards" sticky="ColumnHeaders" class="headerText">
+            <columns>
+                <Column hAlign="Begin">
+                </Column>
+                <!-- <Column>
+                        <Label text="Location Desc" />
+                    </Column> -->
+            </columns>
+            <items>
+                <ColumnListItem>
+                    <cells>
+                        <ObjectIdentifier title="{LOCATION_ID}" text="{LOCATION_DESC}" />
+                        <!-- <Text text="{LOCATION_ID}" />
+                            <Text text="{LOCATION_DESC}" /> -->
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+    </Panel>
+    <Panel id="ProdPanelPPT" expandable="true" expanded="true" headerText="Table with Scroll Bar" height="100%" class="myScrollPanel">
+        <SearchField id="SearchforProdPPT" liveChange="onSearchForLoc" placeholder="Class Name/Char Name "/>
+        <!-- <Bar > -->
+        <Table id="idCharDetailPPT" growing="true" growingScrollToLoad="true" updateFinished="onGrowingFinished" sticky="ColumnHeaders" items="{path: '/results'}">
+            <columns>
+                <Column hAlign="Left" vAlign="Middle">
+                    <Text text="Class" />
+                </Column>
+                <Column hAlign="Left" vAlign="Middle">
+                    <Text text="Char Name"/>
+                </Column>
+                <!-- <Column hAlign="Left" vAlign="Middle">
+						<Text text="{i18n>charDesc}"/>
+					</Column> -->
+                <Column hAlign="Left" vAlign="Middle">
+                    <Text text="Char Value"/>
+                </Column>
+            </columns>
+            <items>
+                <ColumnListItem>
+                    <cells>
+                        <Text text="{CLASS_NAME}" />
+                        <!-- <Text text="{CHAR_NAME}"/> -->
+                        <ObjectIdentifier title="{CHAR_NAME}" text="{CHAR_DESC}" />
+                        <!-- <Text text="{CHAR_DESC}"/> -->
+                        <!-- <Text text="{CHAR_VALUE}"/> -->
+
+                        <ObjectIdentifier title="{CHAR_VALUE}" text="{CHARVAL_DESC}" />
+                    </cells>
+                </ColumnListItem>
+            </items>
+
+        </Table>
+
+
+        <!-- </Bar> -->
+    </Panel>
+    </Page>
+</mvc:View>

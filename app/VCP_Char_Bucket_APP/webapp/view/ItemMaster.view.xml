@@ -1,0 +1,167 @@
+<mvc:View
+    displayBlock="true"
+    controllerName="vcpapp.vcpappcharvaluebucket.controller.ItemMaster"
+    height="100%"
+    xmlns="sap.uxap" 
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:m="sap.m"
+    xmlns:f="sap.f"
+    xmlns:l="sap.ui.layout"
+    xmlns:form="sap.ui.layout.form" 
+>
+    <ObjectPageLayout
+        id="ObjectPageLayoutCB"
+        showTitleInHeaderContent="true"
+        alwaysShowContentHeader="false"
+        preserveHeaderStateOnScroll="false"
+        headerContentPinnable="true"
+        isChildPage="true"
+        upperCaseAnchorBar="false"
+    >
+        <headerTitle>
+            <ObjectPageDynamicHeaderTitle>
+                <expandedHeading>
+                    <!-- <m:HBox>
+                        
+							<m:VariantManagement id="idVariant123CB" select="handleSelectPress" save="onCreate"	manage="onManage" supportFavorites="false" 
+							showFooter="true"	popoverTitle="My Views" items="{path: '/items12'}" creationAllowed="true" 
+							supportPublic="true" supportApplyAutomatically="false" manageCancel="onManageCancel" cancel="onNameCancel" visible="true" >
+							<m:items>
+							<m:VariantItem key="{VARIANTID}" text="{VARIANTNAME}"  author="{USER}" visible="true" 
+							remove="{path:'REMOVE', formatter:'.formatter.formatRemove'}" sharing="{path:'SCOPE', formatter:'.formatter.formatScope'}"
+							changeable="{path:'CHANGE', formatter:'.formatter.formatChange'}" rename="false" enabled="{path:'ENABLE', formatter:'.formatter.formatEnable'}"/>
+								</m:items>
+						</m:VariantManagement>
+						
+                    </m:HBox> -->
+                </expandedHeading>
+            </ObjectPageDynamicHeaderTitle>
+        </headerTitle>
+
+        <headerContent>
+            <m:FlexBox
+                wrap="Wrap"
+                fitContainer="true"
+            >
+                <l:Grid defaultSpan="XL3 L3 M4 S12">
+                    <m:VBox>
+                        <m:Label text="Config Product" />
+                        <m:MultiInput
+                            id="prodInputCB"
+                            placeholder="Product"
+                            valueHelpOnly="true"
+                            valueHelpRequest="handleValueHelp"
+                        />
+                    </m:VBox>
+
+                    <m:VBox>
+                        <m:Label text="Characteristic Description"  />
+                        <m:Input
+                       
+                            id="idChar_NumCB"
+                            placeholder="Characteristic Description"
+                            showValueHelp="true"
+                            valueHelpOnly="true"
+                            valueHelpRequest="handleValueHelp"
+                        />
+                    </m:VBox>
+
+                    <!-- <m:VBox>
+                        <m:Label text="Characteristic value Description"   visible="false"/>
+                        <m:Input
+                            visible="false"
+                            id="idCharval_Num"
+                            placeholder="CharvalDesc"
+                            showValueHelp="true"
+                            valueHelpOnly="true"
+                            valueHelpRequest="handleValueHelp"
+                        />
+                    </m:VBox> -->
+                    <m:VBox>
+                        <m:Label text="" />
+                        <m:HBox>
+                            <m:Button
+                                text="Go"
+                                class="hom1"
+                                type="Emphasized"
+                                press="onGetData1"
+                                tooltip="Get data based on filters"
+                            />
+                            <m:Button
+                                text="Reset"
+                                id="reset"
+                                class="hom1"
+                                press="onResetData"
+                            />
+                        </m:HBox>
+                    </m:VBox>
+                </l:Grid>
+            </m:FlexBox>
+        </headerContent>
+
+        <sections>
+            <ObjectPageSection>
+                <subSections>
+                    <ObjectPageSubSection>
+                        <blocks>
+                            <m:VBox>
+                                <m:VBox>
+                                    <m:Label text="Search" />
+                                    <m:SearchField
+                                        class = "search"
+                                        id="headSearchCB"
+                                        search="handleSearch"
+                                        liveChange="handleSearch"
+                                        placeholder="Characteristic Name / Description"
+                                    />
+                                </m:VBox>
+                                <!-- <SearchField id="idMatSearch" liveChange="onMatSearch" placeholder="Material Desc/ mat Varient Id"/> -->
+                                <m:Table
+                                    id="idMasteraviewCB"
+                                    items="{path: '/aItems'}"
+                                    growingScrollToLoad="true"
+                                    class="myTable"
+                                    itemPress="onhandlePress"
+                                    mode="SingleSelectMaster"
+                                    selectionChange="onhandlePress"
+                                >
+                                    <m:columns>
+                                        <m:Column>
+                                            <m:Text
+                                                text="Characteristic Name"
+                                            />
+                                        </m:Column>
+                                        <m:Column
+                                            hAlign="Left"
+                                            vAlign="Middle"
+                                         >
+                                        <m:Text
+                                            text="Characteristic Description"
+                                            visible="true"
+                                        />
+        
+                                        </m:Column>
+                                        <!-- <m:Column >
+                                         <m:Text
+                                                text="Class Number"
+                                                visible="true"
+                                            /></m:Column> -->
+                                    </m:columns>
+                                    <m:items>
+                                        <m:ColumnListItem type="Navigation">
+                                            <m:cells>
+                                                <m:Text text="{CHAR_NAME}" />
+                                                <m:Text text="{CHAR_DESC}" />
+                                                <!-- <m:Text text="{CLASS_NUM}" /> -->
+                                            </m:cells>
+                                        </m:ColumnListItem>
+                                    </m:items>
+                                </m:Table>
+                            </m:VBox>
+                        </blocks>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+        </sections>
+    </ObjectPageLayout>
+</mvc:View>

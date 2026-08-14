@@ -1,0 +1,14 @@
+/* Enter your custom styles here */
+.sapMLabelNoText {
+    visibility: hidden !important;
+}
+#header#container-vcpapp\.assemblycomponents---Home--dynamicPage-header {
+    padding-top: 20px!important;
+    padding-bottom: 50px!important;
+}
+#__title0-_actionsToolbar{
+    padding-top: -2px!important;
+    padding-bottom: -1px!important;
+    word-spacing: 0%!important;
+    white-space: wrapping!important;
+}

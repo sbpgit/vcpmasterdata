@@ -1,0 +1,248 @@
+[
+  {
+    "_version": "3.0",
+    "identification": {
+      "id": "vcpmasterdata-catalog",
+      "title": "catalog.vcpmasterdata.title",
+      "entityType": "catalog"
+    },
+    "payload": {
+      "viz": [
+        {
+          "appId": "vcpapp.location",
+          "vizId": "LOCATION-DISPLAY"
+        },
+        {
+          "appId": "vcpapp.customergroups",
+          "vizId": "CustomerGroups-DISPLAY"
+        },
+        {
+          "appId": "vcpapp.locationproduts",
+          "vizId": "master-Display"
+        },
+        {
+          "appId": "vcpapp.vcpallproducts",
+          "vizId": "vcpproducts-display"
+        },
+        {
+          "appId": "vcpapp.vcpbommulti",
+          "vizId": "vcpbommulti-Display"
+        },
+        {
+          "appId": "vcpapp.assemblycomponents",
+          "vizId": "assemblycomponents-display"
+        },
+        {
+          "appId": "vcpconfigprod",
+          "vizId": "vcpconfigprod-DISPLAY"
+        },
+        {
+          "appId": "vcpapp.vcpcompconstraints",
+          "vizId": "ComponentAvailability-display"
+        },
+        {
+          "appId": "vcpapp.vcpappcharvaluebucket",
+          "vizId": "bucketapp-display"
+        }
+      ]
+    },
+    "texts": [
+      {
+        "locale": "",
+        "textDictionary": {
+          "catalog.vcpmasterdata.title": "VCP Sass Location Management"
+        }
+      }
+    ]
+  },
+  {
+    "_version": "3.0",
+    "identification": {
+      "id": "vcpmasterdata-group",
+      "title": "Master Data",
+      "entityType": "group"
+    },
+    "payload": {
+      "viz": [
+        {
+          "appId": "vcpapp.location",
+          "vizId": "LOCATION-DISPLAY"
+        },
+        {
+          "appId": "vcpapp.customergroups",
+          "vizId": "CustomerGroups-DISPLAY"
+        },
+        {
+          "appId": "vcpapp.locationproduts",
+          "vizId": "master-Display"
+        },
+        {
+          "appId": "vcpapp.vcpallproducts",
+          "vizId": "vcpproducts-display"
+        },
+        {
+          "appId": "vcpapp.vcpbommulti",
+          "vizId": "vcpbommulti-Display"
+        },
+        {
+          "appId": "vcpapp.assemblycomponents",
+          "vizId": "assemblycomponents-display"
+        },
+        {
+          "appId": "vcpconfigprod",
+          "vizId": "vcpconfigprod-DISPLAY"
+        },
+        {
+          "appId": "vcpapp.vcpcompconstraints",
+          "vizId": "ComponentAvailability-display"
+        },
+        {
+          "appId": "vcpapp.vcpappcharvaluebucket",
+          "vizId": "bucketapp-display"
+        }
+      ]
+    },
+    "texts": [
+      {
+        "locale": "",
+        "textDictionary": {
+          "group.vcpmasterdata.title": "Master Data"
+        }
+      }
+    ]
+  },
+  {
+    "_version": "3.0",
+    "identification": {
+      "id": "VCPUserRole",
+      "entityType": "role",
+      "title": "VCP User Role",
+      "description": "VCP User Role"
+    },
+    "payload": {
+      "apps": [
+        {
+          "id": "vcpapp.location"
+        },
+        {
+          "id": "vcpapp.customergroups"
+        },
+        {
+          "id": "vcpapp.locationproduts"
+        },
+        {
+          "id": "vcpapp.vcpallproducts"
+        },
+        {
+          "id": "vcpapp.vcpbommulti"
+        },
+        {
+          "id": "vcpapp.assemblycomponents"
+        },
+        {
+          "id": "vcpconfigprod"
+        },
+        {
+          "id": "vcpapp.vcpcompconstraints"
+        },
+        {
+          "id": "vcpapp.vcpappcharvaluebucket"
+        }
+      ],
+      "catalogs": [
+        {
+          "id": "vcpmasterdata-catalog"
+        }
+      ],
+      "groups": [
+        {
+          "id": "vcpmasterdata-group"
+        }
+      ],
+      "spaces": [
+        {
+          "id": "vcpmasterdata-space"
+        }
+      ]
+    }
+  },
+  {
+    "_version": "3.2.0",
+    "identification": {
+      "id": "vcpmasterdata-page",
+      "title": "Master Data",
+      "entityType": "page"
+    },
+    "payload": {
+      "layout": {
+        "sectionLayout": "tabbed"
+      },
+      "sections": [
+        {
+          "id": "vcpmasterdata-section-1",
+          "title": "Master Data",
+          "viz": [
+            {
+              "appId": "vcpapp.location",
+              "vizId": "LOCATION-DISPLAY"
+            },
+            {
+              "appId": "vcpapp.customergroups",
+              "vizId": "CustomerGroups-DISPLAY"
+            },
+            {
+              "appId": "vcpapp.locationproduts",
+              "vizId": "master-Display"
+            },
+            {
+              "appId": "vcpapp.vcpallproducts",
+              "vizId": "vcpproducts-display"
+            },
+            {
+              "appId": "vcpapp.vcpbommulti",
+              "vizId": "vcpbommulti-Display"
+            },
+            {
+              "appId": "vcpapp.assemblycomponents",
+              "vizId": "assemblycomponents-display"
+            },
+            {
+              "appId": "vcpconfigprod",
+              "vizId": "vcpconfigprod-DISPLAY"
+            }
+          ]
+        },
+        {
+          "id": "vcpmasterdata-section-2",
+          "title": "Master Data Maintenance",
+          "viz": [
+            {
+              "appId": "vcpapp.vcpcompconstraints",
+              "vizId": "ComponentAvailability-display"
+            },
+            {
+              "appId": "vcpapp.vcpappcharvaluebucket",
+              "vizId": "bucketapp-display"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "_version": "3.2.0",
+    "identification": {
+      "id": "vcpmasterdata-space",
+      "title": "Master Data",
+      "entityType": "space"
+    },
+    "payload": {
+      "contentNodes": [
+        {
+          "id": "vcpmasterdata-page",
+          "type": "page"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,261 @@
+/* Enter your custom styles here *//* Enter your custom styles here *//* Enter your custom styles here */
+/* Enter your custom styles here */
+
+.sapUxAPObjectPageContainerNoBar>.sapUxAPObjectPageSection:first-child:not(.sapUxAPObjectPageSectionNoTitle) {
+    margin-top: 0.1rem !important;
+}
+.sapUiSizeCompact .sapUxAPObjectPageSectionHeader, .sapUxAPObjectPageSectionHeader {
+    height: 0.1rem !important;
+}
+
+.sapUiSizeCompact .sapMSwt {
+    width: 5rem;
+    height: 1.625rem;
+}
+.sapUxAPObjectPageHeaderDetails .sapMLabel {
+    color: #666;
+    width: 300px;
+}
+
+.BtnClass{
+    margin-right:10px;
+    margin-left:20px;
+    margin-top:0px;
+}
+.boldText1{
+    margin-top:0.185rem;
+}
+.BtnClass1{
+    margin-left:10px;
+    margin-top:0px;
+    margin-right: 10px;
+}
+
+.hdrBtnMarginHdr1{
+    margin-left:1rem;
+    margin-top:0.185rem
+}
+.text.sapMLIBSelectM {
+    display:none
+  }
+
+  /* div[aria-level='3']{
+    pointer-events: none !important;
+    visibility: hidden;
+}
+div[aria-level='3'] {
+    background-color: whitesmoke;
+    visibility: hidden;
+} */
+
+/* 
+.sapMPopover {
+    position: absolute;
+    color: #32363a;
+    min-width: 6.25rem;
+    box-sizing: border-box;
+    outline: none;
+    width: 25%;
+    height: auto;
+    overflow: hidden;
+    background: #fff;
+    border: none;
+    box-shadow: 0 0 0 0.0625rem rgb(0 0 0 / 42%), 0 0.625rem 1.875rem 0 rgb(0 0 0 / 30%);
+    border-radius: 0.25rem;
+    min-height: 2rem;
+} */
+.sapMPopoverHeader .sapMBarMiddle>.sapMBarPH {
+    box-sizing: border-box;
+    justify-content: flex-start;
+}
+
+.sapMIBar>.sapMBarLeft>.sapMBarChild:last-child, .sapMIBar .sapMBarPH>.sapMBarChild:last-child{
+    font-weight: normal !important;
+    padding-left: 0.75rem;
+    color:#32363a;
+}
+.boldText{
+    margin-left:450px;
+}
+
+.Text{
+    font-size:1.25rem;
+    padding-top:0.3rem;
+    padding-right:0.2rem;
+    color: #0a6ed1;
+}
+
+
+.customMargin{
+    margin-left: 10px !important;
+    margin-top: 5px !important;
+}
+
+.from{
+    margin-top:3px;
+    padding:5px;
+}
+
+.btn{
+    padding-left:5px;
+    margin-left:15px;
+}
+.ht__highlight{
+    padding-left:55px;
+    text-align: center;
+}
+
+.ht_master .htCore td {
+    text-align: center;
+    font-weight: bold;
+    margin-top: 4px;
+  }
+
+  .handsontable tr:td, .handsontable tr:th {
+    margin-top: 0px !important;
+    font-weight: bold;
+    text-align: center;
+    border-top: 1px solid #ccc;
+}
+.ht__highlight{
+    text-align: center !important;
+}
+.table {
+    width: 100%;
+    border-collapse: collapse;
+}
+th, td {
+    padding: 8px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+/* th {
+    background-color: #f2f2f2;
+} */
+
+/* CSS for the table */
+.table .sapMListTbl {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+/* .table .sapMListTbl th {
+    background-color: #4083e9;
+    border: 1px solid #dddddd;
+    padding: 5px; 
+    text-align: left;
+    color:#fff
+} */
+
+ /* .table .sapMListTbl td {
+    border: 1px solid #dddddd;
+     padding: 5px; 
+}
+
+/* .table .sapMListTbl tr:nth-child(even) {
+    background-color: #f2f2f2;
+} */
+/*.table .sapMListTbl td {
+    border: 1px solid #dddddd;
+     padding: 2px; 
+    box-shadow: none; 
+}  */
+/* .sapMColumnHeader .sapMText {
+    font-weight: bold;
+    font-size: .875rem;
+    color: #ffffff;
+} */
+.save {
+    background-color: hsl(216, 79%, 58%); /* Red background color */
+    border-radius: 4px;
+    padding: 4px 4px; /* Example padding values */
+    /* Other styles as needed */
+}
+.sapUxAPObjectPageNavigation {
+    display: none !important;
+}
+.flxbox{
+    padding-top:8px !important;
+}
+.flux{
+    padding-left:15px;
+
+}
+.hom1 {
+       
+    margin-left: 10px;
+    padding-left: 5px;
+}
+.filter-container > l-Grid > VBox {
+    margin-right: 20px; /* Adjust the gap between filter fields */
+}
+
+/* .sapMIBar  .sapMBtnInner.sapMBtnDefault, .sapMIBar .sapMBtn .sapMBtnInner.sapMBtnDefault .sapUiIcon, .sapUxAPObjectPageHeaderIdentifierActions .sapMBtn .sapMBtnInner.sapMBtnDefault, .sapUxAPObjectPageHeaderIdentifierActions .sapMBtn .sapMBtnInner.sapMBtnDefault .sapUiIcon {
+    color: #ffffff;
+  
+} */
+/* .detail{
+    color:#ffffff !important;
+} */
+.gap1{
+    padding-left:15px !important;
+}
+.gap{
+    margin-top:2px;
+    font-weight: bold;
+    padding-left:6px !important;
+}
+.max1{
+    font-weight: bold;
+}
+.icon{
+    padding:50px 50px !important;
+}
+
+.custom-popover {
+    padding-top: 6px !important;
+    position: absolut;
+    padding-left: 29px;
+    position: absolute;
+    color: #32363a;
+    min-width: 0.25rem;
+    box-sizing: border-box;
+    outline: none;
+    width: 15% !important;
+    height: auto;
+    overflow: hidden;
+    background: #fff;
+    border: none;
+    box-shadow: 0 0 0 0.0625rem rgb(0 0 0 / 42%), 0 0.625rem 1.875rem 0 rgb(0 0 0 / 30%);
+    border-radius: 0.25rem;
+    min-height: 3rem;
+}
+
+ .horz{
+    background-color: #eeefef;
+    border-radius: 8px ;
+} 
+.max{
+    color:#333435 !important;
+}
+
+/* .myTable {
+    border: 1px solid #ccc;
+    border-collapse: collapse;
+}
+
+.myTable th, .myTable td {
+    padding: 8px;
+    text-align: left;
+    border: 1px solid #ccc;
+    user-select: contain;
+} */
+
+.defaultColor .sapMBtnIcon {
+    color: black; /* Default color */
+  }
+  
+  .clickedColor .sapMBtnIcon {
+    color: red !important; /* Color to be applied when clicked */
+  }
+  

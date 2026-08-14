@@ -1,0 +1,11 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+    <SelectDialog
+        title="Select Location"
+        items="{oGModel>/aLoc}"
+        confirm="onLocationConfirm"
+        search="onLocationSearch"
+         cancel="onLocationCancel">
+        <StandardListItem
+            title="{oGModel>LOCATION_ID}" />
+    </SelectDialog>
+</core:FragmentDefinition>

@@ -1,0 +1,48 @@
+<mvc:View controllerName="vcpapp.vcpbommulti.controller.Home"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m" xmlns:f="sap.f">
+    <Page id="page" showHeader="true">
+     <!-- <customHeader> -->
+            <!-- <Bar id="_IDGenBar1">
+                <contentRight>
+
+                <HBox >
+                <SearchField id="asmbSearch" search="onSearchAsmb" placeholder="Search Assembly/Description/Location" tooltip="Search Assembly/Description/Location"/> 
+                <HBox class="sapUiTinyMarginBeginEnd" id="hDates" visible="true">
+                   <Label text="Valid From: "  />
+                                	<DatePicker class="sapUiTinyMarginBegin"
+							id="dtValidFrom" placeholder="Valid From"
+						displayFormat="yyyy-MM-dd" valueFormat="yyyy-MM-dd"
+							change="handleValidityChange"  width="120px"/>
+         <Label text="Valid To: " class="sapUiSmallMarginBegin" />
+                                	<DatePicker class="sapUiTinyMarginBegin"
+							id="dtValidTO" placeholder="Valid To"
+						displayFormat="yyyy-MM-dd" valueFormat="yyyy-MM-dd"
+							change="handleValidityChange" width="120px"/>
+
+                            </HBox>
+                  <Button  icon="sap-icon://product" type="Accept" tooltip="Configurable Product" class="sapUiTinyMarginBegin" press="filterTree('CONFIGURABLE')"></Button>
+                  <Label text="- Configurable Product |"  />
+                                <Button icon="sap-icon://sap-box" class="sapUiTinyMarginBegin clsPhantom" type="Neutral" tooltip="Phantom" press="filterTree('PHANTOM_IND')"></Button>
+                                 <Label  text=" - Phantom |"  />
+                                       <Button  icon="sap-icon://tree" class="sapUiTinyMarginBegin " type="Attention" tooltip="Class" press="filterTree('CLASS_FLG')"></Button>
+                                        <Label text=" - Class"  />
+                                         <Button  icon="sap-icon://refresh" class="sapUiTinyMarginBegin " type="Emphasized" tooltip="Refresh" press="filterTree('R')"></Button>
+                </HBox>
+                    <Button class="hdrBtnMarginHdr sapUiSmallMarginBegin" icon="sap-icon://sys-help" id="idNav1" press="onNavPress" type="Emphasized" tooltip="Help Document"/>
+                </contentRight>
+            </Bar> -->
+        <!-- </customHeader> -->
+         <customHeader>
+            <Bar>
+                <contentRight>
+                    <Button class="hdrBtnMarginHdr" icon="sap-icon://sys-help" id="idNavBOM" press="onNavPress" type="Emphasized" tooltip="Help Document" />
+                </contentRight>
+            </Bar>
+        </customHeader>
+        <content>
+            <f:FlexibleColumnLayout id="fcl"></f:FlexibleColumnLayout>
+        </content>
+        <content />
+    </Page>
+</mvc:View>

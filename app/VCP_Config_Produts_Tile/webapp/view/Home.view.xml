@@ -1,0 +1,189 @@
+<mvc:View controllerName="vcpconfigprod.controller.Home"
+    xmlns:mvc="sap.ui.core.mvc"
+     xmlns:t="sap.ui.table"
+    xmlns:core="sap.ui.core"
+    xmlns:layout="sap.ui.layout"
+    xmlns:ux="sap.uxap"
+    xmlns="sap.m">
+    <!-- <Page id="page" > -->
+    <!-- <headerContent> -->
+    <!-- <customHeader> -->
+                <Toolbar >
+                <Title id="TitlePPT" text="Partial Products"></Title>
+                <ToolbarSpacer/>
+             
+                <Button id="idAddPPT" text="Create" icon="sap-icon://add" press="onCreate" tooltip = "Create partial product"/>
+                <!-- <Button id="idUpdatePPT" text="Update" icon="sap-icon://edit" press="onCreate" tooltip = "Update partial product"/> -->
+                <Button class="hdrBtnMarginHdr" icon="sap-icon://sys-help" id="idNavPPT" press="onNavPress" type="Emphasized" tooltip="Help Document"/>
+             
+            </Toolbar>
+            <!-- </customHeader> -->
+    <!-- </headerContent> -->
+
+
+     <ux:ObjectPageLayout id="ObjectPageLayoutPPT" headerContentPinned="true"  showTitleInHeaderContent="false" >
+ 
+     <ux:headerTitle>
+            <ux:ObjectPageDynamicHeaderTitle visible="false">
+            </ux:ObjectPageDynamicHeaderTitle>
+        </ux:headerTitle>
+ 
+        <ux:headerContent>
+             <layout:VerticalLayout >
+                <Label text="Search"></Label>
+                <SearchField id="idSearchPPT" width="300px" liveChange="handleSearch1" placeholder="Location/Partial Product/ Prod Desc/Config Product" class="sapUiMediumMarginEnd" />
+             </layout:VerticalLayout>
+             <!-- <layout:VerticalLayout >
+                <Label text="Demand Location" />
+                <Select id="locSelectPPT" width="300px"  change="onLocS" items="{ path: '/LocData'}" class="sapUiMediumMarginEnd" showSecondaryValues="true">
+                    <core:ListItem key="{LOCATION_ID}" text="{LOCATION_ID}" additionalText="{LOCATION_DESC}"/>
+                </Select>
+             </layout:VerticalLayout> -->
+
+
+
+             <!-- <layout:VerticalLayout >
+              <Label text="Partial Product" />
+                <MultiComboBox width="300px" showSecondaryValues="true" id="prodSelectPPT" selectionChange="onProdS" items="{ path: '/ProdData', sorter: { path: 'LOCATION_ID' } }" class="sapUiMediumMarginEnd" >
+                    <core:ListItem key="{PRODUCT_ID}" text="{PRODUCT_ID}" additionalText="{PROD_DESC}" />
+                </MultiComboBox>
+             </layout:VerticalLayout>      -->
+
+
+             <!-- <layout:VerticalLayout >
+               <Label text="" />
+                  <Button text="Reset" type="Emphasized" press="onReset" class="sapUiTinyMarginEnd"  ></Button>
+             </layout:VerticalLayout>         -->
+               
+       
+        
+        </ux:headerContent>
+ 
+        <ux:ObjectPageSection showTitle="false" >
+        <ux:ObjectPageSubSection showTitle="false" >   
+
+ <t:Table
+                                id="ProdListPPT"
+                                rows="{path: '/results'}"
+                                rowSelectionChange="onCharDetails"
+                                selectionMode="Single"
+                                selectionBehavior="RowOnly"
+                                enableColumnReordering="true"
+                                alternateRowColors="false"
+                                rowsUpdated="onReviewsLoaded"
+                                class="sapUiSizeCompact">
+                        <t:extension>
+                                <OverflowToolbar>
+                                    <Title text="Partial Products {viewModel>/tableCount}" level="H3" />
+                                    <ToolbarSpacer/>
+                                    <!-- <Button icon="sap-icon://action-settings" press=".onSettings"/> -->
+                                </OverflowToolbar>
+                            </t:extension>
+                                <t:columns>
+                                    <!-- Configurable Product -->
+              <t:Column
+    sortProperty="PRODUCT_ID"
+    filterProperty="PRODUCT_ID"
+>
+    <t:label>
+        <Label text="Product" />
+    </t:label>
+    <t:template>
+         <ObjectIdentifier text="{PRODUCT_ID}" title="{PROD_DESC}"/>
+    </t:template>
+</t:Column>
+    <t:Column
+    sortProperty="REF_PRODID"
+    filterProperty="REF_PRODID"
+>
+    <t:label>
+        <Label text="Configurable Product" />
+    </t:label>
+    <t:template>
+       <ObjectIdentifier text="{REF_PRODID}" title="{REFPROD_DESC}"/>
+    </t:template>
+</t:Column>
+<!-- <t:Column width="6rem" >
+<t:template  >
+ <Button id="idProdDelPPT" icon="sap-icon://delete"  tooltip="Delete" press="onProdeDel" iconDensityAware="false" type="Transparent"/>
+</t:template>
+</t:Column> -->
+<t:Column width="8rem">
+<t:label>
+<Label text="Actions"  ></Label>
+</t:label>
+
+    <t:template>
+    
+        <HBox justifyContent="Center">
+            <Button
+                icon="sap-icon://edit"
+                tooltip = "Update partial product"
+                press="onCreate"
+                id="idProdDelPPT"
+                visible="{
+                    parts: [
+                        { path: 'PRODUCT_ID' },
+                        { path: 'REF_PRODID' },
+                        { path: 'rolesModel>/' }
+                    ],
+                    formatter: '.formatter.canUpdate'
+                }"/>
+
+            <Button
+                icon="sap-icon://delete"
+                type="Transparent"
+                press="onProdeDel"
+                visible="{
+                    parts: [
+                        { path: 'PRODUCT_ID' },
+                        { path: 'REF_PRODID' },
+                        { path: 'rolesModel>/' }
+                    ],
+                    formatter: '.formatter.canDelete'
+                }"/>
+        </HBox>
+    </t:template>
+</t:Column>
+ 
+                                </t:columns>
+                            </t:Table>
+
+
+         <!-- <Table id="ProdListPPT" class="sapUiSmallMargin" sticky="ColumnHeaders" items="{path: '/results',  sorter: { path: 'LOCATION_ID' }}" mode="SingleSelectMaster" selectionChange="onCharDetails" growing="false" > 
+                <columns>
+                    <Column  >
+                        <Text text="Product"/>
+                    </Column>
+                    <Column hAlign="Left" visible="false">
+                        <Text text="Product Desc."/>
+                    </Column>
+                    <Column hAlign="Left" >
+                        <Text text="Configurable Product"/>
+                    </Column>
+                    <Column hAlign="Left" >
+                        <Text text="Action" />
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem type="Active">
+                        <cells>
+                            <ObjectIdentifier text="{PRODUCT_ID}" title="{PROD_DESC}"/>
+                            <Text text="{PROD_DESC}" visible="false"/>
+                            <ObjectIdentifier text="{REF_PRODID}" title="{REFPROD_DESC}"/>
+
+                            <Button id="idProdDelPPT" icon="sap-icon://delete" tooltip="Delete" press="onProdeDel" iconDensityAware="false" type="Transparent"/>
+
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table> -->
+
+
+ 
+      
+        </ux:ObjectPageSubSection>
+        </ux:ObjectPageSection>
+        </ux:ObjectPageLayout>
+    <!-- </Page> -->
+</mvc:View>

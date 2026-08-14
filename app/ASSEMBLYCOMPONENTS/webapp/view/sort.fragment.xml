@@ -1,0 +1,19 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <ViewSettingsDialog
+        confirm=".onSortConfirm">
+        <sortItems>
+            <ViewSettingsItem key="Location ID" text="Location ID"/>
+            <ViewSettingsItem key="Location Description" text="Location Description"/>
+            <ViewSettingsItem key="Component" text="Component"/>
+            <ViewSettingsItem key="Assembly" text="Assembly"/>
+            <ViewSettingsItem key="Component Description" text="Component Description"/>
+            <ViewSettingsItem key="Component Type" text="Component Type"/>
+            <ViewSettingsItem key="Critical Component" text="Critical Component"/>
+            <ViewSettingsItem key="Assembly Description" text="Assembly Description"/>
+             <ViewSettingsItem key="Valid From" text="Valid From"/>
+              <ViewSettingsItem key="Valid To" text="Valid To"/>
+        </sortItems>
+    </ViewSettingsDialog>
+</core:FragmentDefinition>

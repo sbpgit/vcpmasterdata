@@ -1,0 +1,124 @@
+<mvc:View xmlns:tnt="sap.tnt" xmlns:mvc="sap.ui.core.mvc" xmlns:core="sap.ui.core"
+    xmlns:layout="sap.ui.layout"
+    xmlns:t="sap.ui.table"
+    xmlns:ux="sap.uxap"
+    xmlns="sap.m" controllerName="vcpconfigprod.controller.ItemMaster"
+    xmlns:html="http://www.w3.org/1999/xhtml" >
+    
+     <!-- <Page showHeader="false"> -->
+         <ux:ObjectPageLayout id="ObjectPageLayoutCPC" height = "100%" headerContentPinned="true" showTitleInHeaderContent="false" >
+ 
+     <ux:headerTitle>
+            <ux:ObjectPageDynamicHeaderTitle visible="false">
+              
+            </ux:ObjectPageDynamicHeaderTitle>
+        </ux:headerTitle>
+ 
+        <ux:headerContent>
+        <!-- <layout:VerticalLayout >
+             <SearchField id="headSearchCPC" width="auto" liveChange="onSearch" placeholder="Configurable Product" />
+        </layout:VerticalLayout>
+        <layout:VerticalLayout>
+                        <VBox>
+                            <Button class="classHdr" icon="sap-icon://sys-help" id="idNav3CharCon" press="onNavPress" type="Emphasized" tooltip="Help Document"/>
+                        </VBox>
+                    </layout:VerticalLayout> -->
+                    <Bar >
+                    <contentLeft><SearchField id="headSearchCPC" width="auto" liveChange="onSearch" placeholder="Configurable Product" /></contentLeft>
+                    <contentRight><Button class="classHdr" icon="sap-icon://sys-help" id="idNav3CharCon" press="onNavPress" type="Emphasized" tooltip="Help Document"/></contentRight>
+                    </Bar>
+        </ux:headerContent>
+ 
+        <ux:ObjectPageSection showTitle="false" >
+        <ux:ObjectPageSubSection showTitle="false" > 
+
+           <!-- <Table id="prodListCPC" items="{path: '/results', sorter: {path: 'PRODUCT_ID'}}" sticky="ColumnHeaders" growingScrollToLoad="true" rememberSelections="false" growing="true" itemPress="onhandlePress" mode="SingleSelectMaster" selectionChange="onhandlePress" class="sapUiSmallMargin">
+                <columns>
+                    <Column hAlign="Left" minScreenWidth="Tablet" demandPopin="true">
+                        <Text text="{i18n>prd}" />
+                    </Column>
+                    <Column hAlign="Left" minScreenWidth="Tablet" demandPopin="true">
+                        <Text text="{i18n>classname}"/>
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <ObjectIdentifier title="{PROD_DESC}" text="{PRODUCT_ID}"></ObjectIdentifier>
+                            <ObjectIdentifier title="{CLASS_DESC}" text="{CLASS_NAME}"></ObjectIdentifier>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table> -->
+             <List
+                id="prodListCPC"
+                headerText="Config Products {viewModel>/tableCount}" 
+                items="{ path : '/results'}"
+                mode="SingleSelectMaster"
+                sticky="ColumnHeaders,HeaderToolbar,InfoToolbar"
+                noDataText="No Data"
+                updateFinished="onReviewsLoaded"
+                selectionChange="onhandlePress"
+            >    
+             <headerToolbar>
+                        <Toolbar>
+                            <Title text="Config Products {viewModel>/tableCount}" />
+                            <ToolbarSpacer/>
+                            <Input id="idLocVH" 
+                                    width="220px"
+                                    liveChange="onLocationLiveChange"
+                                    placeholder="Select Location" 
+                                    showValueHelp="true"
+                                    visible="false"
+                                    valueHelpRequest="onLocationValueHelp"/>
+                        </Toolbar>
+                    </headerToolbar>
+                <items> 
+
+                    <ObjectListItem
+                        id="_IDGenObjectListItem1"
+                        press="onhandlePress"
+                        title="{PROD_DESC}"
+                    >
+                    
+                        <attributes>
+                            <ObjectAttribute
+                                id="_IDGenObjectAttribute1"
+                                text="{PRODUCT_ID}"
+                            />
+                        </attributes>
+                        <firstStatus>
+                        <ObjectStatus
+                                id="_IDGenObjectStatus3"
+                                
+                                text="{LOCATION_ID}"
+                                visible= "false"
+                                
+                                
+                            />
+                        </firstStatus>
+                        
+                        <secondStatus>
+                            <ObjectStatus
+                                id="_IDGenObjectStatus2"
+                                class="clsBold"
+                                text="{LOCATION_DESC}"
+                                visible= "false"
+                                
+                                
+                            />
+                        </secondStatus>
+                    </ObjectListItem>
+                </items>
+            </List>
+
+
+
+            
+
+            </ux:ObjectPageSubSection>
+        </ux:ObjectPageSection>
+        </ux:ObjectPageLayout>
+      
+    <!-- </Page>  -->
+</mvc:View>

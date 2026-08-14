@@ -1,0 +1,204 @@
+<mvc:View controllerName="vcpapp.assemblycomponents.controller.Home" xmlns:filterbar="sap.ui.comp.filterbar"
+    xmlns:mvc="sap.ui.core.mvc" xmlns:f="sap.f" xmlns:core="sap.ui.core" xmlns:l="sap.ui.layout"
+	xmlns:t="sap.ui.table"
+    xmlns:smartTable="sap.ui.comp.smarttable" xmlns:m="sap.m"	xmlns:sfb="sap.ui.comp.smartfilterbar"
+    xmlns="sap.m" xmlns:sv="sap.ui.comp.smartvariants" 	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+    <f:DynamicPage id="dynamicPageASCM" headerPinned="true" >
+    	<f:title>
+				<f:DynamicPageTitle>
+					<f:heading>
+						<!-- <HBox >
+					<m:VariantManagement id="idMatList123ASCM" select="handleSelectPress" save="onCreate"	manage="onManage" supportFavorites="false" 
+							showFooter="true"	popoverTitle="My Views" items="{path: '/items12'}" creationAllowed="true" 
+							supportPublic="true" supportApplyAutomatically="false" manageCancel="onManageCancel" cancel="onNameCancel" visible="true" >
+							<items>
+							<m:VariantItem key="{VARIANTID}" text="{VARIANTNAME}"  author="{USER}" visible="true" 
+							remove="{path:'REMOVE', formatter:'.formatter.formatRemove'}" sharing="{path:'SCOPE', formatter:'.formatter.formatScope'}"
+							changeable="{path:'CHANGE', formatter:'.formatter.formatChange'}" rename="false" enabled="{path:'ENABLE', formatter:'.formatter.formatEnable'}"/>
+								</items>
+						</m:VariantManagement>
+					</HBox> -->
+					</f:heading>
+					<f:actions>
+						<Button class="classHdr" icon="sap-icon://sys-help" id="idNav3PRD" press="onNavPress" type="Emphasized" tooltip="Help Document"/>
+						<!-- <Button icon="sap-icon://action" type="Transparent"/> -->
+					</f:actions>
+					<f:navigationActions>
+               <!-- <ToggleButton id="idDropDown1" icon="sap-icon://navigation-down-arrow" press="onDropDownPress" />	 -->
+					</f:navigationActions>
+				</f:DynamicPageTitle>
+			</f:title>
+      <f:header>
+         <f:DynamicPageHeader>
+		 	   <filterbar:FilterBar id="filterBarASCM" search="onGo" showClearOnFB="true" clear="onClear" useToolbar="false" showGoOnFB="true">
+		 <filterbar:filterGroupItems>
+            <filterbar:FilterGroupItem  visibleInFilterBar="true" groupName="group1" name="search">
+                     <filterbar:control>
+                     <SearchField id="search" liveChange="onSearch" search="tableSearch" ></SearchField>
+                       
+                     </filterbar:control>
+                  </filterbar:FilterGroupItem>
+              
+                  <filterbar:FilterGroupItem label="Manufacturing Location" id="idLocASCM" visibleInFilterBar="true" groupName="group1" name="Manufacturing  Location">
+                     <filterbar:control>
+                         <VBox class="clProduct">
+                        <MultiInput id="locInputASCM" tokenUpdate="tokenChange" 
+                           valueHelpRequest="handleValueHelp" />
+                    </VBox>
+                     </filterbar:control>
+                  </filterbar:FilterGroupItem>
+				   <filterbar:FilterGroupItem label="Assembly" id="idAssemASCM" visibleInFilterBar="true" groupName="group1" name="ASSEMBLY">
+                     <filterbar:control>
+                         <VBox class="clProduct">
+                        <MultiInput id="AssemInputASCM" tokenUpdate="tokenChange" 
+                           valueHelpRequest="handleValueHelp" />
+                    </VBox>
+                     </filterbar:control>
+                  </filterbar:FilterGroupItem>
+                  <filterbar:FilterGroupItem label="Component" id="idCompASCM" visibleInFilterBar="true" groupName="group1" name="COMPONENT">
+                     <filterbar:control>
+                           <VBox class="clProduct">
+                        <MultiInput id="CompInputASCM" tokenUpdate="tokenChange" 
+                           valueHelpRequest="handleValueHelp" />     
+                    </VBox>
+                     </filterbar:control> 
+                  </filterbar:FilterGroupItem>
+               </filterbar:filterGroupItems>
+            </filterbar:FilterBar>
+			 </f:DynamicPageHeader>
+      </f:header>
+      <f:content>
+                         <t:Table
+                                id="reviewTableASCM"
+                                rows="{path: '/results'}"
+                               rowsUpdated="onReviewsLoaded"
+                                selectionMode="Single"
+                                enableColumnReordering="true"
+                                alternateRowColors="false"
+                              
+                               
+                                class="sapUiSizeCompact">
+                        <t:extension>
+                                <OverflowToolbar>
+                                    <Title text="Assembly Component{viewModel>/tableCount}" level="H3" />
+                                    <ToolbarSpacer/>
+                                    <!-- <Button text="Export to Excel" icon="sap-icon://excel-attachment" press=".onExportExcel"/> -->
+                                    <Button icon="sap-icon://action-settings" press=".onSettings"/>
+                                </OverflowToolbar>
+                            </t:extension>
+                                <t:columns>
+                                    <!-- Configurable Product -->
+              <t:Column
+    sortProperty="LOCATION_ID"
+    filterProperty="LOCATION_ID"
+>
+    <t:label>
+        <Label text="Location/Desc" />
+    </t:label>
+    <t:template>
+         <ObjectIdentifier title="{LOCATION_ID}" text="{LOCATION_DESC}"/>
+    </t:template>
+</t:Column>
+
+ 
+                                    <!-- Product -->
+                                    <t:Column sortProperty="ASSEMBLY" filterProperty="ASSEMBLY"  >
+                                        <Label text="Assembly/Desc" />
+                                        <t:template>
+                                            <ObjectIdentifier title="{ASSEMBLY}" text="{ASMB_DESC}"/>
+                                        </t:template>
+                                    </t:Column>
+                                      <t:Column sortProperty="COMPONENT" filterProperty="COMPONENT"  >
+                                        <Label text="Component/Desc" />
+                                        <t:template>
+                                            <ObjectIdentifier title="{COMPONENT}" text="{COMP_DESC}"/>
+                                        </t:template>
+                                    </t:Column>
+                                      <t:Column sortProperty="COMP_TYPE" filterProperty="COMP_TYPE"  >
+                                        <Label text="Component Type" />
+                                        <t:template>
+                                           <m:Text   text="{COMP_TYPE}"></m:Text>
+                                        </t:template>
+                                    </t:Column>
+                                     <t:Column sortProperty="COMP_QTY" filterProperty="COMP_QTY" visible="false"  >
+                                        <Label text="Component Quantity" />
+                                        <t:template>
+                                           <m:Text   text="{COMP_QTY}"></m:Text>
+                                        </t:template>
+                                    </t:Column>
+ 
+                                    <!-- Product Description -->
+                                    <t:Column sortProperty="VALID_FROM" filterProperty="VALID_FROM">
+                                        <Label text="Valid From" />
+                                        <t:template>
+                                            <Text text="{ path: 'VALID_FROM', formatter: '.formatDateYMD' }" />
+                                        </t:template>
+                                    </t:Column>
+ 
+                                    <!-- Product Family -->
+                                    <t:Column sortProperty="VALID_TO" filterProperty="VALID_TO" >
+                                        <Label text="Valid To" />
+                                        <t:template>
+                                            <Text text="{ path: 'VALID_TO', formatter: '.formatDateYMD' }" />
+                                        </t:template>
+                                    </t:Column>
+
+                                </t:columns>
+                            </t:Table>
+                              <!-- rowSelectionChange="onItemPress" -->
+    <!-- <Table id="reviewTableASCM" class="sapUiTinyMarginTop" width="auto" updateFinished="onReviewsLoaded" growing="true" growingThreshold="10"
+		growingScrollToLoad="true" selectionChange ="onPressNavigation" sticky="ColumnHeaders,HeaderToolbar" items="{path: '/results'}">
+	 <headerToolbar>
+			<Toolbar id="assemCompASCM">
+				<Title text="Assembly Components" />
+				<Label text="{viewModel>/tableCount}" class="sapUiTinyMarginBegin"/>
+				<ToolbarSpacer/>
+				<Button
+					icon="sap-icon://action-settings" tooltip="Settings" press="onSettings"/>
+		<OverflowToolbarMenuButton tooltip="Export" type="Transparent" text="Export" buttonMode="Split" icon="sap-icon://excel-attachment" defaultAction="onDownload" useDefaultActionOnly="true">
+			<menu>
+			<Menu itemSelected="onMenuAction">
+			<MenuItem text="Export" />
+			<MenuItem text="Export As" />
+			</Menu>
+			</menu>
+		</OverflowToolbarMenuButton>
+			</Toolbar>
+		</headerToolbar>
+		<columns>
+		
+			<Column id="commentColumnASCM" width="15%" minScreenWidth="Tablet" demandPopin="true" hAlign="Left" vAlign="Top">
+					<Text id="loc" text="Location/Desc"/>
+			</Column>
+			<Column  width="12rem"  demandPopin="false" hAlign="Center" vAlign="Middle">
+				<Text text="Assembly/Desc"/>
+			</Column>
+			<Column  width="12rem" minScreenWidth="Tablet" demandPopin="true" hAlign="Center" vAlign="Middle">
+				<Text  text="Valid From"/>
+			</Column>
+			<Column  width="12rem" minScreenWidth="Tablet" demandPopin="true" hAlign="Center" vAlign="Top">
+				<Text  text="Valid To"/>
+			</Column>
+			
+		</columns>
+		<items>
+		<ColumnListItem id="reviewListItemASCM" type="Navigation" press="onItemPress">
+			<cells>
+			 <ObjectIdentifier title="{LOCATION_ID}" text="{LOCATION_DESC}"/>
+			  <ObjectIdentifier title="{ASSEMBLY}" text="{ASMB_DESC}"/>
+	
+			<Text text="{VALID_FROM}"/>
+			<Text text="{VALID_TO}"/>
+
+			 
+			</cells>
+		</ColumnListItem>
+		</items>
+	</Table> -->
+			  <!-- <ObjectIdentifier title="{COMPONENT}" text="{COMP_DESC}"/> -->
+			  <!-- <ObjectAttribute title="{path: 'VALID_FROM', formatter: '.formatter.formatDate'}"/> -->
+			   <!-- <ObjectAttribute title="{path: 'VALID_TO', formatter: '.formatter.formatDate'}"/> -->
+      </f:content>
+   </f:DynamicPage>
+
+</mvc:View>

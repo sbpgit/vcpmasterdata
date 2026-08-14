@@ -1,0 +1,19 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:form="sap.ui.layout.form" xmlns:core="sap.ui.core">
+    <SelectDialog 
+        id="LocSlctListLP" 
+        title="Location" 
+        rememberSelections="true" 
+        search="handleSearch" 
+        liveChange="handleSearch"
+        confirm="handleSelection" 
+        cancel="handleClose" 
+        multiSelect="true"  
+        contentWidth="320px" 
+        items="{path: '/results'}"
+        selectionChange="handleRowSelectionChange" 
+        growing="true">
+        
+        <StandardListItem title="{LOCATION_ID}" description="{LOCATION_DESC}" iconDensityAware="false" iconInset="false" type="Active"/>
+    </SelectDialog>
+</core:FragmentDefinition>
+

@@ -1,0 +1,18 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:form="sap.ui.layout.form" xmlns:core="sap.ui.core">
+    <SelectDialog 
+        id="LocSlctListASCM" 
+        title="Manufacturing Locations" 
+        rememberSelections="true" 
+        search="handleSearch" 
+        liveChange="handleSearch"
+        confirm="handleSelection" 
+        cancel="handleClose" 
+        multiSelect="true"  
+        contentWidth="320px" 
+        items="{path: '/results'}"
+        selectionChange="handleProdChange" 
+        growing="true">
+        
+        <StandardListItem title="{LOCATION_ID}" description="{LOCATION_DESC}"  type="Active"/>
+    </SelectDialog>
+</core:FragmentDefinition>

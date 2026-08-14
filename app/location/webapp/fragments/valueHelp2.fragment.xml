@@ -1,0 +1,14 @@
+<core:FragmentDefinition xmlns="sap.m" displayBlock="true" xmlns:u="sap.ui.unified" xmlns:core="sap.ui.core">
+	<SelectDialog
+		id="valueHelpDialog2LOC"
+		title="Location Type"
+		items="{path: '/items'}"
+		liveChange="_handleValueHelpSearch2"
+		confirm="_handleValueHelpClose2"
+		cancel="_handleValueHelpClose2"
+		multiSelect="true">
+		<StandardListItem
+			title="{locationType}" selected= "{select}"
+             />
+	</SelectDialog>
+</core:FragmentDefinition>

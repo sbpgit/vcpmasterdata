@@ -1,0 +1,127 @@
+.sapMObjectNumberText{
+    font-size: 16px !important;
+    font-family: "72-Semibold", "72-Semiboldfull", "72", "72full", Arial, Helvetica, sans-serif  !important;
+}
+
+ul > li{
+    padding: 0.5rem !important;
+}
+.customBox{
+    position: fixed !important;
+    width: 50% !important;
+    height: 100% !important;
+    /* top: 4% !important; */
+    right: 0 !important;
+    z-index: 1 !important;
+    cursor: pointer !important;
+    background: white !important;
+    border: 1px solid #98caff !important;
+}
+.innerScrollWrapper {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.headerBox >  div:first-child{
+    font-weight: bold  !important;
+    width: 95%  !important;
+}
+.sapUiTableCCnt th {    
+position: sticky;    
+top:0;    
+background-color: white;    
+z-index:1;
+ }
+ /* .sapFFCLColumnBegin {
+    width: 25% !important; 
+}
+.sapFFCLColumnMid {
+    width: 75%  !important; 
+} */
+.clsSlider > span{
+    background-color: transparent !important;
+    border: none !important;
+}
+.clsSlider{
+    top: 50vh !important;
+    margin-left: -17px  !important;
+    border: 1px solid #007bff !important;
+    border-radius: 30px  !important;
+    background-color: aliceblue !important;
+    z-index: 1;
+
+    
+}
+
+
+.classIcon > span > span {
+    color: #504f1b !important;
+}
+
+a[aria-disabled="true"]{
+    color: black !important;
+    opacity: 1 !important;
+}
+
+/* .clsPhantom{
+    padding: 1px 0px !important;
+    height: 0px !important;
+} */
+.stickyHeader{
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: white; /* Ensure it does not become transparent */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+.clsBold{
+    font-weight:  Bold !important;
+    font-size: 16px !important;
+}
+.sapMText {
+    white-space: pre; /* This should preserve the whitespace */
+}
+.customSearchField .sapMSFF{
+    height:30px !important;
+    line-height: 30px !important;
+    font-size: 16px !important; 
+    top  : -3px;
+}
+
+.sapMListTblHeader {
+    visibility: collapse !important;
+}
+.sapMTextLineClamp{
+    font-weight:bolder !important;
+}
+.sapMObjectNumberEmph .sapMObjectNumberText {
+    font-weight: bold !important;
+}
+
+#codeEditor{
+    pointer-events: none !important;
+}
+.sapCEd{
+    margin-left: 1px !important;
+}
+* {
+    scrollbar-width: thin; 
+    scrollbar-color: #888 #f1f1f1;
+  
+}
+.label{
+    margin-left:15px;
+}
+.sapFFCL .sapFFCLColumnSeparator {
+    cursor: col-resize;
+    width: .75rem;
+    height: 100%;
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-left: none;
+    border-right: none;
+    vertical-align: top;
+    
+}

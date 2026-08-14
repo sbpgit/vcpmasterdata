@@ -1,0 +1,89 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    controllerName="vcpapp.vcpbommulti.controller.ItemMaster"
+>
+    <Page
+        id="_IDGenPage1"
+        showHeader="false"
+    >
+        <content>
+           <List>
+           <items>
+                    <ObjectListItem   
+                        title="Product"
+                        number="Location "
+                    >
+                        <!-- <attributes>
+                            <ObjectAttribute
+                               
+                                text="Product ID"
+                            /> -->
+                        <!-- </attributes> -->
+                        <!-- <firstStatus>
+                            <ObjectStatus
+                              
+                                text="Location ID"
+                            />
+                        </firstStatus> -->
+                        <secondStatus>
+                            <ObjectStatus                              
+                                class="clsBold"
+                                text="Access Node"
+                            />
+                        </secondStatus>
+                    </ObjectListItem>
+                </items>
+           </List>
+            <List
+                id="bomList"
+                headerText="Configurable Products/Location/Access Node"
+                items="{ path : '/results'}"
+                mode="SingleSelectMaster"
+                sticky="ColumnHeaders,HeaderToolbar,InfoToolbar"
+                noDataText="No Data"
+                selectionChange="onhandlePress"
+            >
+                <headerToolbar>
+                    <OverflowToolbar>
+                        <SearchField
+                            id="headSearch"
+                            liveChange="onSearch"
+                            placeholder="Configurable Product / Location / Access Node"
+                            class="customSearchField"
+                        />
+                    </OverflowToolbar>
+                </headerToolbar>
+                <items>
+                    <ObjectListItem
+                        id="_IDGenObjectListItem1"
+                        press="onhandlePress"
+                        title="{PROD_DESC}"
+                        number="{LOCATION_DESC}"
+                    >
+                        <attributes>
+                            <ObjectAttribute
+                                id="_IDGenObjectAttribute1"
+                                text="{PRODUCT_ID}"
+                            />
+                        </attributes>
+                        <firstStatus>
+                            <ObjectStatus
+                                id="_IDGenObjectStatus1"
+                                text="{LOCATION_ID}"
+                            />
+                        </firstStatus>
+                        <secondStatus>
+                            <ObjectStatus
+                                id="_IDGenObjectStatus2"
+                                class="clsBold"
+                               
+                                text="{ACCESS_NODE}"
+                            />
+                        </secondStatus>
+                    </ObjectListItem>
+                </items>
+            </List>
+        </content>
+    </Page>
+</mvc:View>

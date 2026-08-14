@@ -1,0 +1,46 @@
+<mvc:View
+    controllerName="vcpconfigprod.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f">
+        <Page id="viewPage" showHeader="false" >
+            <IconTabBar id="idIconTabBar" expandable="false" selectedKey="config" stretchContentHeight="true" select="onTabSelect">
+                <items>
+                 <IconTabFilter
+                        key="config"
+                        text="Configurable Products"
+                        >
+                        <f:FlexibleColumnLayout id="flexibleColumnLayoutConfig" backgroundDesign="Solid">
+                            <f:beginColumnPages>
+                            <mvc:XMLView viewName="vcpconfigprod.view.ItemMaster"/>
+                            </f:beginColumnPages>
+                            <f:midColumnPages>
+                            <mvc:XMLView viewName="vcpconfigprod.view.ItemDetail"/>
+                            </f:midColumnPages>
+                        </f:FlexibleColumnLayout>
+                    </IconTabFilter>
+                    <!-- Partial Products -->
+                    <IconTabFilter
+                        key="partial"
+                        text="Partial Products"
+                        >
+                        <f:FlexibleColumnLayout id="flexibleColumnLayout" stateChange="onStateChanged" backgroundDesign="Solid">
+                            <f:beginColumnPages>
+                                <mvc:XMLView id="beginView" class = "beginView" viewName="vcpconfigprod.view.Home"/>
+                            </f:beginColumnPages>
+                            <f:midColumnPages>
+                                <mvc:XMLView id="detailView" viewName="vcpconfigprod.view.DetailView"/>
+                            </f:midColumnPages>
+                        </f:FlexibleColumnLayout>
+                    </IconTabFilter>
+                    <!-- Configurable Products -->
+                    <!-- <IconTabFilter
+                        key="location"
+                        text="Location Products"
+                        >
+                        <mvc:XMLView viewName="vcpconfigprod.view.Location"></mvc:XMLView>
+                    </IconTabFilter> -->
+                </items>
+            </IconTabBar>
+            </Page>
+</mvc:View>

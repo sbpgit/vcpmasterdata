@@ -1,0 +1,61 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:u="sap.ui.unified"
+    xmlns:f="sap.ui.layout.form"
+    displayBlock="true">
+ <Dialog
+        contentWidth="45%"
+        id="kmatid"
+        class="sapUiContentPadding"
+        showHeader="false">
+        <VBox class="sapUiSmallMargin">
+            <f:SimpleForm
+                editable="true"
+            layout="ResponsiveGridLayout"
+            title="Reserve Fields"
+            labelSpanXL="3"
+            labelSpanL="3"
+            labelSpanM="3"
+            labelSpanS="12"
+            adjustLabelSpan="false"
+            emptySpanXL="4"
+            emptySpanL="4"
+            emptySpanM="4"
+            emptySpanS="0"
+            columnsXL="1"
+            columnsL="1"
+            columnsM="1"
+            singleContainerFullSize="false" >
+ 
+                <f:content>
+                 
+                                 
+                    <Label text="Reserve Field 1" />
+                    <Text text="{newmodel>/RESERVE_FIELD1}" />
+ 
+                    <Label text="Reserve Field 2" />
+                    <Text text="{newmodel>/RESERVE_FIELD2}" />
+ 
+                    <Label text="Reserve Field 3" />
+                    <Text text="{newmodel>/RESERVE_FIELD3}" />
+ 
+                    <Label text="Reserve Field 4" />
+                    <Text text="{newmodel>/RESERVE_FIELD4}" />
+ 
+                    <Label text="Reserve Field 5" />
+                    <Text text="{newmodel>/RESERVE_FIELD5}" />
+                   
+                </f:content>
+ 
+            </f:SimpleForm>
+        </VBox>
+         <endButton>
+            <Button
+                text="Close"
+                type="Reject"
+                press=".onCloseKmatDialog"/>
+        </endButton>
+    </Dialog>
+
+</core:FragmentDefinition>

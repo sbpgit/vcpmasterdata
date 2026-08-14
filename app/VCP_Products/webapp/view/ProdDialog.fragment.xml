@@ -1,0 +1,41 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" displayBlock="true" xmlns:u="sap.ui.unified" >
+
+	<!-- <SelectDialog
+    id="prodSlctListAPPRD"
+    multiSelect="true"
+    rememberSelections="true"
+    search="handleSearch"
+    liveChange="handleSearch"
+    confirm="handleSelection"
+    cancel="handleClose"
+    items="{path: '/results', sorter: { path: 'PRODUCT_ID' }}">
+ 
+
+
+    
+        
+    <StandardListItem
+        title="{PRODUCT_ID}"
+        description="{PROD_DESC}"
+        type="Active"/>
+</SelectDialog> -->
+
+
+	<TableSelectDialog id="prodSlctListAPPRD" initialFocus="SearchField" search="handleSearch" liveChange="handleSearch" rememberSelections="false"
+		confirm="handleSelection" cancel="handleClose"  title="Products" growing="true" growingThreshold="200" growingScrollToLoad="false" selectionChange="onSelProd"
+		items="{path: '/results', sorter: { path: 'PRODUCT_ID' }}" multiSelect="true" contentWidth="300px" contentHeight="auto" titleAlignment="Center">
+			<columns>
+			<Column width="auto" hAlign="Left">
+				<header>
+					<Text text="Products" />
+				</header>
+			</Column>
+			</columns>
+			<ColumnListItem vAlign="Middle">
+			<ObjectIdentifier title="{PRODUCT_ID}" text="{PROD_DESC}" ></ObjectIdentifier>
+			</ColumnListItem>
+		</TableSelectDialog>
+
+
+
+</core:FragmentDefinition>

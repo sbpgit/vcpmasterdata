@@ -1,0 +1,8 @@
+<core:FragmentDefinition xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <SelectDialog id="prodSlctListPPT" title="Product" rememberSelections="false" search="handleSearch" 
+    liveChange="handleSearch" confirm="handleSelection" cancel="handleClose" contentWidth="320px" items="{/resultsProd}" 
+    selectionChange="handleProdChange" growing="true">
+        <StandardListItem title="{REF_PRODID}" description="{REFPROD_DESC}" type="Active"/>
+    </SelectDialog>
+</core:FragmentDefinition>

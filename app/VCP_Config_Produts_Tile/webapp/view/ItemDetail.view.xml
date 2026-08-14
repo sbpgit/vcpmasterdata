@@ -1,0 +1,316 @@
+<mvc:View
+    xmlns:tnt="sap.tnt"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:l="sap.ui.layout"
+    xmlns:t="sap.ui.table"
+    xmlns:ux="sap.uxap"
+    xmlns:core="sap.ui.core"
+    controllerName="vcpconfigprod.controller.ItemDetail"
+    xmlns:html="http://www.w3.org/1999/xhtml"
+    class="ItemMaster"
+>
+    <Page showHeader="false">
+        <Toolbar height="5%">
+  <VBox>
+    <HBox  visible="true">
+        <!-- <Text text="Product: " /> -->
+        <Text
+            id="idDetailPrdText"
+            
+           
+        />
+    </HBox>
+
+    <HBox  visible="false">
+        <Text text="Product Description: " />
+        <Text
+            id="idDetailPrdDesc"
+            class="clsBold"
+            
+        />
+    </HBox>
+</VBox>
+
+    <ToolbarSpacer />
+            <ToolbarSpacer />
+            <HBox>
+                <Text text="Access Node: " />
+                <Text
+                    text=""
+                    id="idDetailAcsText"
+                    class="clsBold"
+                />
+            </HBox>
+
+            <Button
+                id="idFullScreen"
+                icon="sap-icon://full-screen"
+                press="handleFullScreen"
+                tooltip="Enter Full Screen Mode"
+            />
+            <Button
+                icon="sap-icon://decline"
+                press="onCloseDetailPage"
+            />
+        </Toolbar>
+
+        <IconTabBar
+            id="TabName"
+            selectedKey="BOM"
+        >
+            <items>
+                <IconTabFilter
+                    text="Bill of Material"
+                    key="BOM"
+                    icon="sap-icon://sales-order"
+                >
+                    <content>
+                        <VBox>
+                            <!-- <VBox id="bomContainer" height="100%"/> -->
+
+                            <mvc:XMLView
+                                viewName="vcpconfigprod.view.BillofMat"
+                            />
+                        </VBox>
+                    </content>
+                </IconTabFilter>
+                <IconTabFilter
+                    text="Class"
+                    key="class"
+                    icon="sap-icon://tree"
+                >
+                    <content>
+                        <Toolbar>
+                            <ToolbarSpacer />
+                            <SearchField
+                                search="onClassSearch"
+                                placeholder="Search"
+                                width="200px"
+                            />
+                        </Toolbar>
+                        <HBox>
+                            <List
+                                id="ClassNavList"
+                                items="{/items}"
+                                mode="SingleSelectMaster"
+                                selectionChange="getSelectedClassData"
+                                width="100%"
+
+                            
+                                visible="false"
+                            >
+                                <items>
+                                    <StandardListItem
+                                        title="{CLASS_DESC}"
+                                        description="{CLASS_NAME}"
+                                    />
+                                </items>
+                            </List>
+                            <t:TreeTable
+                                id="classTreeTable"
+                                rows="{
+        path: '/',
+        parameters: { arrayNames: ['children'] }
+    }"
+                                visibleRowCountMode="Interactive"
+                                selectionMode="None"
+                                enableSelectAll="false"
+                                width="100%"
+                                 columnResize="true"
+    rowHeight="auto"
+                            
+
+                            
+                                
+                            >
+                                <t:columns>
+                                    <!-- Class -->
+                                    <t:Column width="20rem">
+                                        <Label text="Class" />
+                                        <t:template>
+                                        <VBox>
+                                        
+                                            <Text text="{class}"  wrapping="true" />
+                                            <Text text="{dClass}"  class="clsBold" wrapping="true"></Text>
+                                            </VBox>
+                                        </t:template>
+                                    </t:Column>
+
+                                    <!-- Characteristic -->
+                                  <t:Column width="20rem">
+    <Label text="Characteristic Details" />
+    <t:template>
+        <VBox>
+            <Text text="{name}" wrapping="true" />
+            <Text text="{desc}" class="clsBold" wrapping="true" />
+            <!-- <Text text="{num}" /> -->
+        </VBox>
+    </t:template>
+</t:Column>
+
+                                    <!-- Number -->
+                                    <t:Column width="10rem">
+                                        <Label text="Characteristic Value" />
+                                        <t:template>
+                                            <Text text="{Cnum}" wrapping="true" />
+                                        </t:template>
+                                    </t:Column>
+
+                                    <!-- Description -->
+                                    <t:Column>
+                                        <Label
+                                            text="Characteristic Value Description"
+                                        />
+                                        <t:template>
+                                            <Text text="{Cdesc}" wrapping="true" />
+                                        </t:template>
+                                    </t:Column>
+                                </t:columns>
+                            </t:TreeTable>
+                        </HBox>
+                    </content>
+                </IconTabFilter>
+                <IconTabFilter
+                    text="Locations"
+                    key="locations"
+                    icon="sap-icon://map"
+                >
+                    <content>
+                        <t:Table
+                            id="LocTableCPC1"
+                            rows="{path: '/aItems'}"
+                            selectionMode="None"
+                            alternateRowColors="false"
+                            rowsUpdated="onReviewsLoaded"
+                            class="sapUiSizeCompact"
+                            columnResize="true"
+                             rowHeight="auto">
+                         <t:rowSettingsTemplate>
+    <t:RowSettings
+        highlight="{
+            parts: ['FACTORY_LOC', 'DEMAND_LOC'],
+            formatter: '.getRowHighlight'
+        }"
+    />
+</t:rowSettingsTemplate>
+                            <t:columns>
+                                <!-- Configurable Product -->
+                                <t:Column
+                                    sortProperty="LOCATION_ID"
+                                    filterProperty="LOCATION_ID"
+                                    
+                                    
+                                >
+                                    <t:label>
+                                        <Label
+                                            text="Location"
+                                            textAlign="Center"
+                                        />
+                                    </t:label>
+                                    <t:template>
+                                    <!-- <VBox>
+                                  
+                                       <Text text="{LOCATION_ID}" class="clsBold"/>
+                                       <Text text="{LOCATION_ID}"   ></Text>
+                                          </VBox> -->
+                                         
+    <VBox>
+    <!-- <Text text="{LOCATION_ID}" class="clsBold"/> -->
+    <Text text="{LOCATION_ID}"></Text>
+    </VBox>
+
+                                    </t:template>
+                                </t:Column>
+                                <t:Column
+                                    sortProperty="LOCATION_DESC"
+                                    filterProperty="LOCATION_DESC"
+                                >
+                                    <t:label>
+                                        <Label
+                                            text="Location Description"
+                                            textAlign="Center"
+                                        />
+                                    </t:label>
+                                    <t:template>
+                                        <ObjectIdentifier
+                                           text="{LOCATION_DESC}"
+                                        />
+                                    </t:template>
+                                </t:Column>
+                            </t:columns>
+                        </t:Table>
+                    </content>
+                </IconTabFilter>
+                <IconTabFilter
+                    text="Partial Products"
+                    key="partialproducts"
+                    icon="sap-icon://product"
+                >
+                    <content>
+                        <!-- <Table
+                            id="LocTableCiPC1"
+                            items="{/results}"
+                        >
+                            <columns>
+                                <Column hAlign="Center">
+                                    <Text text="Product" />
+                                </Column>
+                                <Column hAlign="Center">
+                                    <Text text="Product Desc" />
+                                </Column>
+                            </columns>
+                            <items>
+                                <ColumnListItem>
+                                <cells>
+                                    <Text text="{PRODUCT_ID}" />
+                                    <Text text="{PROD_DESC}" />
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table> -->
+                        <t:Table
+                            id="LocTableCiPC1"
+                            rows="{path: '/results'}"
+                            selectionMode="None"
+                            class="sapUiSizeCompact"
+                        >
+                            <t:columns>
+                                <t:Column
+                                    sortProperty="PRODUCT_ID"
+                                    filterProperty="PRODUCT_ID"
+                                >
+                                    <t:label>
+                                        <Label text="Product" />
+                                    </t:label>
+                                    <t:template>
+                                        <ObjectIdentifier
+                                            text="{PRODUCT_ID}"
+                                            title="{PRODUCT_ID}"
+                                        />
+                                    </t:template>
+                                </t:Column>
+                                <t:Column
+                                    sortProperty="PROD_DESC"
+                                    filterProperty="PROD_DESC"
+                                >
+                                    <t:label>
+                                        <Label text="Product Description" />
+                                    </t:label>
+                                    <t:template>
+                                        <ObjectIdentifier
+                                            text="{PROD_DESC}"
+                                            title="{PROD_DESC}"
+                                        />
+                                    </t:template>
+                                </t:Column>
+                            </t:columns>
+                        </t:Table>
+                    </content>
+                </IconTabFilter>
+            </items>
+            <content />
+        </IconTabBar>
+    </Page>
+</mvc:View>

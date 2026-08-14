@@ -1,0 +1,241 @@
+_schema-version: 3.3.0
+ID: vcpmasterdata
+version: 1.0.0
+description: "A simple CAP project."
+parameters:
+  enable-parallel-deployments: false
+  deploy_mode: html5-repo
+build-parameters:
+  before-all:
+    - builder: custom
+      commands:
+        - npm ci
+        - npx cds build --production
+modules:
+
+  - name: vcpmasterdata-app-deployer
+    type: com.sap.application.content
+    path: .
+    requires:
+      - name: vcpmasterdata-repo-host
+        parameters:
+          content-target: true
+          config:
+            HTML5Runtime_enabled: true
+    build-parameters:
+      build-result: resources
+      requires:
+      - artifacts:
+        - vcpapplocation.zip
+        name: vcpapplocation
+        target-path: resources/
+      - artifacts:
+        - vcpappcustomergroups.zip
+        name: vcpappcustomergroups
+        target-path: resources/  
+      - artifacts:
+        - vcpapplocationproduts.zip
+        name: vcpapplocationproduts
+        target-path: resources/  
+      - artifacts:
+        - cdm.json
+        name: vcpmasterdata-workzone-cdm
+        target-path: resources/
+      - artifacts:
+        - vcpappvcpallproducts.zip
+        name: vcpappvcpallproducts
+        target-path: resources/
+      - artifacts:
+        - vcpappvcpbommulti.zip
+        name: vcpappvcpbommulti
+        target-path: resources/
+      - artifacts:
+        - vcpappassemblycomponents.zip
+        name: vcpappassemblycomponents
+        target-path: resources/
+      - artifacts:
+        - vcpconfigprod.zip
+        name: vcpconfigprod
+        target-path: resources/
+      - artifacts:
+        - vcpappvcpcompconstraints.zip
+        name: vcpappvcpcompconstraints
+        target-path: resources/
+      - artifacts:
+        - vcpappvcpappcharvaluebucket.zip
+        name: vcpappvcpappcharvaluebucket
+        target-path: resources/
+      
+  - name: vcpappvcpappcharvaluebucket
+    type: html5
+    path: app/VCP_Char_Bucket_APP
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+      - npm install
+      - npm run build:cf
+      supported-platforms: []  
+
+  - name: vcpappvcpcompconstraints
+    type: html5
+    path: app/vcp_component_availability
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+      - npm install
+      - npm run build:cf
+      supported-platforms: []  
+
+  - name: vcpconfigprod
+    type: html5
+    path: app/VCP_Config_Produts_Tile
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+      - npm install
+      - npm run build:cf
+      supported-platforms: []  
+
+  - name: vcpappassemblycomponents
+    type: html5
+    path: app/ASSEMBLYCOMPONENTS
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+      - npm install
+      - npm run build:cf
+      supported-platforms: []  
+
+  - name: vcpappvcpbommulti
+    type: html5
+    path: app/VCP_BOM_MULTI
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+      - npm install
+      - npm run build:cf
+      supported-platforms: []    
+
+  - name: vcpappvcpallproducts
+    type: html5
+    path: app/VCP_Products
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+      - npm install
+      - npm run build:cf
+      supported-platforms: []    
+
+  - name: vcpmasterdata-workzone-cdm
+    type: html5
+    path: workzone
+    build-parameters:
+      build-result: .
+      supported-platforms: []
+
+  - name: vcpapplocation
+    type: html5
+    path: app/location
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+      - npm install
+      - npm run build:cf
+      supported-platforms: []
+      zip: true
+
+  - name: vcpappcustomergroups
+    type: html5
+    path: app/customergroups
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+      - npm install
+      - npm run build:cf
+      supported-platforms: []
+      zip: true
+
+  - name: vcpapplocationproduts
+    type: html5
+    path: app/LOCATIONPRODUCTS
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+      - npm install
+      - npm run build:cf
+      supported-platforms: []
+      zip: true
+
+  - name: vcpmasterdata-destinations
+    type: com.sap.application.content
+    requires:
+    - name: vcpmasterdata-repo-host
+      parameters:
+        service-key:
+          name: vcpmasterdata-repo-host-key
+    - name: vcpmasterdata-html5-runtime
+      parameters:
+        service-key:
+          name: vcpmasterdata-html5-app-runtime-service-key
+    - name: vcpmasterdata-destination
+      parameters:
+        content-target: true
+    parameters:
+      content:
+        subaccount:
+          destinations:
+          - Name: vcpmasterdata_cdm
+            ServiceInstanceName: vcpmasterdata-html5-runtime
+            ServiceKeyName: vcpmasterdata-html5-app-runtime-service-key
+            URL: https://html5-apps-repo-rt.cfapps.us10.hana.ondemand.com/applications/cdm/vcpmasterdata
+            sap.cloud.service:  
+          existing_destinations_policy: update
+    build-parameters:
+      no-source: true
+resources:
+
+  - name: vcpmasterdata-destination
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: destination
+      service-plan: lite
+      config:
+        ExposeToSubaccounts: true
+        HTML5Runtime_enabled: true
+        init_data:
+          subaccount:
+            destinations:
+            - Authentication: NoAuthentication
+              Name: ui5
+              ProxyType: Internet
+              Type: HTTP
+              URL: https://ui5.sap.com
+            - Authentication: NoAuthentication
+              CEP.HTML5contentprovider: true
+              Name: vcpmasterdata-workzone-runtime
+              ProxyType: Internet
+              Type: HTTP
+              URL: https://mttsbpdigital.launchpad.cfapps.us10.hana.ondemand.com
+            existing_destinations_policy: update
+
+  - name: vcpmasterdata-repo-host
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-plan: app-host
+
+  - name: vcpmasterdata-html5-runtime
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-plan: app-runtime
+ 

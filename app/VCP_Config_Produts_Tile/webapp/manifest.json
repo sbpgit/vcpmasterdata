@@ -1,0 +1,308 @@
+{
+  "_version": "1.76.0",
+  "sap.app": {
+    "id": "vcpconfigprod",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "2512.01.01"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.18.7",
+      "toolsId": "fa40e347-be9f-442b-8351-cfe0f6974e29"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/v2/catalog/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "Jobs": {
+        "uri": "/v2/jobs/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "2.0",
+          "localUri": "localService/CatalogService/metadata.xml"
+        }
+      },
+      "IBP": {
+        "uri": "/v2/ibpimport-srv/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "2.0",
+          "localUri": "localService/CatalogService/metadata.xml"
+        }
+      },
+      "Pal": {
+        "uri": "/v2/pal/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "2.0",
+          "localUri": "localService/metadata.xml"
+        }
+      }
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "vcpconfigprod-DISPLAY": {
+          "semanticObject": "vcpconfigprod",
+          "action": "DISPLAY",
+          "title": "{{vcpconfigprod-DISPLAY.flpTitle}}",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        }
+      }
+    }
+  },
+  "crossNavigation": {
+    "inbounds": {
+      "CpnfigProdu-display": {
+        "semanticObject": "CpnfigProdu",
+        "icon": "sap-icon://add-product",
+        "action": "display",
+        "title": "{{flpTitle}}",
+        "signature": {
+          "parameters": {},
+          "additionalParameters": "allowed"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.120.41",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.f": {},
+        "sap.suite.ui.generic.template": {},
+        "sap.ui.comp": {},
+        "sap.ui.generic.app": {},
+        "sap.ui.table": {},
+        "sap.ushell": {},
+        "sap.ui.export": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "vcpconfigprod.i18n.i18n"
+        }
+      },
+      "oGModel": {
+        "type": "sap.ui.model.json.JSONModel",
+        "settings": {
+          "defaultBindingMode": "TwoWay"
+        },
+        "preload": true
+      },
+     "Configproducts_model": {
+        "type": "sap.ui.model.json.JSONModel"
+      },
+      "ClassModels": {
+        "type": "sap.ui.model.json.JSONModel",
+        "settings": {
+          "defaultBindingMode": "TwoWay"
+        },
+        "preload": true
+      },
+      "FClassModels": {
+        "type": "sap.ui.model.json.JSONModel",
+        "settings": {
+          "defaultBindingMode": "TwoWay"
+        },
+        "preload": true
+      },
+      "BModel": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "synchronizationMode": "None",
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true,
+          "groupId": "$direct"
+        }
+      },
+      "JModel": {
+        "dataSource": "Jobs",
+        "preload": true
+      },
+      "IModel": {
+        "dataSource": "IBP",
+        "preload": true
+      },
+      "PModel": {
+        "dataSource": "Pal",
+        "preload": true,
+        "settings": {
+          "useBatch": true,
+          "defaultBindingMode": "TwoWay"
+        }
+      }
+    },
+    "GModel": {
+      "dataSource": "mainService1",
+      "preload": true,
+      "settings": {
+        "synchronizationMode": "None",
+        "operationMode": "Server",
+        "autoExpandSelect": true,
+        "earlyRequests": true
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ],
+      "js": [
+        {
+          "uri": "script/pako.min.js"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "vcpconfigprod.view",
+        "async": true,
+        "viewPath": "vcpconfigprod.view"
+      },
+      "routes": [
+        {
+          "name": "View1",
+          "pattern": ":?query:",
+          "target": [
+            "TargetView1"
+          ]
+        },
+        
+        {
+          "name": "DetailView",
+          "pattern": "DetailView",
+          "target": [
+            "TargetDetailView"
+          ]
+        },
+        {
+          "name": "Details",
+          "pattern": "Details",
+          "target": [
+            "TargetDetails"
+          ]
+        },
+        {
+          "name": "ItemMaster",
+          "pattern": "",
+          "target": [
+            "ItemMaster"
+          ]
+        },
+        {
+          "name": "ItemDetail",
+          "pattern": "",
+          "target": [
+            "ItemDetail"
+          ]
+        },
+        {
+          "name": "Location",
+          "pattern": "Location",
+          "target": [
+            "TargetLocation"
+          ]
+        },
+        {
+          "name": "Home",
+          "pattern": "Home",
+          "target": [
+            "TargetHome"
+          ]
+        }
+      ],
+      "targets": {
+        "TargetView1": {
+          "id": "View1",
+          "name": "View1"
+        },        
+        "TargetDetailView": {
+          "id": "DetailView",
+          "name": "DetailView"
+        },
+        "TargetDetails": {
+          "viewName": "Details",
+          "viewLevel": 1,
+          "controlAggregation": "pages",
+          "controlId": "app"
+        },
+        "ItemMaster": {
+          "viewType": "XML",
+          "viewName": "ItemMaster",
+          "viewLevel": 2
+        },
+        "itemDetail": {
+          "viewType": "XML",
+          "viewName": "ItemDetail",
+          "viewLevel": 3
+        },
+        "TargetLocation": {
+          "id": "Location",
+          "name": "Location"
+        },
+        "TargetHome": {
+          "id": "Home",
+          "name": "Home"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "vcpconfigprod.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  },
+  "sap.cloud": {
+    "public": true,
+    "service": "vcpmasterdata"
+  }
+}

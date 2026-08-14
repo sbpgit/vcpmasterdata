@@ -1,0 +1,228 @@
+            if (!that._valueHelpDialogMrpType) {
+                that._valueHelpDialogMrpType = sap.ui.xmlfragment(
+                    "vcpapp.locationproduts.view.MrpType",
+                    this
+                );
+                that.getView().addDependent(that._valueHelpDialogMrpType);
+            }
+              if (!that._valueHelpDialogMrpGroup) {
+                that._valueHelpDialogMrpGroup = sap.ui.xmlfragment(
+                    "vcpapp.locationproduts.view.MrpGroup",
+                    this
+                );
+                that.getView().addDependent(that._valueHelpDialogMrpGroup);
+            }
+
+
+
+
+
+
+
+
+  let mrptypes = that.removeDuplicate(that.data, 'MRP_TYPE');
+                            let getFilteredmrpTypes = mrptypes.filter(i => i.MRP_TYPE != null)
+                            let mrpgrps = that.removeDuplicate(that.data, 'MRP_GROUP');
+                            let getFilteredmrpGrps = mrpgrps.filter(i => i.MRP_GROUP != null && i.MRP_GROUP != "" )
+                             var mrptypesMOdel = new JSONModel();
+                            mrptypesMOdel.setSizeLimit(getFilteredmrpTypes.length)
+                            mrptypesMOdel.setData({
+                                results: getFilteredmrpTypes,
+                            });
+
+                            if (that.oMrpTypeList) {
+                                that.oMrpTypeList.setModel(mrptypesMOdel);
+                            }
+
+                            var mrpgroupMOdel = new JSONModel();
+
+                            mrpgroupMOdel.setSizeLimit(getFilteredmrpGrps.length)
+
+                            mrpgroupMOdel.setData({
+                                results: getFilteredmrpGrps,
+                            });
+
+                            if (that.oMrpGroup) {
+                                that.oMrpGroup.setModel(mrpgroupMOdel);
+                            }
+
+
+
+
+
+
+
+           else if (sId.includes("MrpTypeList")) {
+                that.oMrptype= that.byId("idMrpType");
+                var aSelectedProd = oEvent.getParameter("selectedContexts");
+                that.oMrptype.removeAllTokens();
+                that.aFilters;
+                var oTokenProd = {}, newToken = [];
+
+                if (aSelectedProd) {
+                    aSelectedProd.forEach(oContext => {
+                        that.oProd.addToken(
+                            new sap.m.Token({
+                                key: oContext.getObject().MRP_TYPE,
+                                text: oContext.getObject().MRP_TYPE,
+                                editable: false
+                            })
+                        )
+                        oTokenProd = {
+                            FIELD: "Mrp Type",
+                            VALUE: oContext.getObject().MRP_TYPE
+                        }
+                        newToken.push(oTokenProd)
+                    })
+                }
+                sap.ui.getCore().byId("MrpTypeList").getBinding("items").filter([]);
+                newToken = newToken.sort(that.dynamicSortMultiple("VALUE"));
+                if (that.finaloTokens.length > 0) {
+                    that.finaloTokens = that.finaloTokens.sort(that.dynamicSortMultiple("VALUE"));
+                }
+                if (JSON.stringify(newToken) !== JSON.stringify(that.finaloTokens)) {
+                    that.byId("idMatList123LP").setModified(true);
+                }
+
+            }
+            else if (sId.includes("MrpGroupList")) {
+                that.oMrpgrp = that.byId("idMrpgrp");
+                var aSelectedidMrpgrp = oEvent.getParameter("selectedContexts");
+                that.oMrpgrp.removeAllTokens();
+                that.aFilters;
+                var oTokenProd = {}, newToken = [];
+
+                if (aSelectedidMrpgrp) {
+                    aSelectedidMrpgrp.forEach(oContext => {
+                        that.oMrpgrp.addToken(
+                            new sap.m.Token({
+                                key: oContext.getObject().MRP_GROUP,
+                                text: oContext.getObject().MRP_GROUP,
+                                editable: false
+                            })
+                        )
+                        oTokenProd = {
+                            FIELD: "Mrp Group",
+                            VALUE: oContext.getObject().MRP_GROUP
+                        }
+                        newToken.push(oTokenProd)
+                    })
+                }
+                sap.ui.getCore().byId("MrpGroupList").getBinding("items").filter([]);
+                newToken = newToken.sort(that.dynamicSortMultiple("VALUE"));
+                if (that.finaloTokens.length > 0) {
+                    that.finaloTokens = that.finaloTokens.sort(that.dynamicSortMultiple("VALUE"));
+                }
+                if (JSON.stringify(newToken) !== JSON.stringify(that.finaloTokens)) {
+                    that.byId("idMatList123LP").setModified(true);
+                }
+
+            }
+
+
+
+
+
+
+
+
+
+
+
+            else if(sId.includes("MrpTypeInput"))
+            {
+                if (that.oMrpTypeList) {
+                    var aTokens = that.oMrpType.getTokens();
+                    var aItems = that.oMrpTypeList.getItems();
+
+                    if (aTokens.length > 0 && aItems.length > 0) {
+                        aTokens.forEach(function (oToken) {
+                            var sKey = oToken.getText();
+
+                            aItems.forEach(function (oItem) {
+                                if (oItem.getTitle() === sKey) {
+                                    oItem.setSelected(true)
+                                }
+                            });
+                        });
+                    }
+
+                    that._valueHelpDialogMrpType.open();
+                }
+            }
+             else if(sId.includes("MrpgrpInput"))
+            {
+                if (that.oMrpGroup) {
+                    var aTokens = that.oMrpGrp.getTokens();
+                    var aItems = that.oMrpGroup.getItems();
+
+                    if (aTokens.length > 0 && aItems.length > 0) {
+                        aTokens.forEach(function (oToken) {
+                            var sKey = oToken.getText();
+
+                            aItems.forEach(function (oItem) {
+                                if (oItem.getTitle() === sKey) {
+                                    oItem.setSelected(true)
+                                }
+                            });
+                        });
+                    }
+
+                    that._valueHelpDialogMrpGroup.open();
+                }
+            }
+
+
+
+
+          that.oMrpTypeList = sap.ui.getCore().byId("MrpTypeList");
+                    that.oMrpGroup = sap.ui.getCore().byId("MrpGroupList");
+
+
+                  that.oMrpType = that.byId("MrpTypeInput");
+                    that.oMrpGrp = that.byId("MrpgrpInput");
+
+
+
+
+
+             if (amrptypeToken.length > 0) {
+                var mrptype = amrptypeToken.map(function (oToken) {
+                    return new Filter("MRP_TYPE", FilterOperator.EQ, oToken.getText());
+                });
+                aFilters.push(new Filter({ filters: mrptype, and: false }));
+            }
+             if (aMrpGroupToken.length > 0) {
+                var aMrpGroup = aMrpGroupToken.map(function (oToken) {
+                    return new Filter("MRP_GROUP", aMrpGroup.EQ, oToken.getText());
+                });
+                aFilters.push(new Filter({ filters: aProdFilters, and: false }));
+            }
+
+
+
+
+
+
+
+
+ <filterbar:FilterGroupItem label="Mrp Type" id="idMrpType" visibleInFilterBar="true" groupName="group1" name="Mrp Type">
+                     <filterbar:control>
+                           <VBox class="clMrpType">
+						   <!-- <Label id="idProd" text="Product"></Label> -->
+                        <MultiInput id="MrpTypeInput" tokenUpdate="tokenChange"  showValueHelp="true" showSuggestion="true"
+                            valueHelpOnly="true"
+                           valueHelpRequest="handleValueHelp" />     
+                    </VBox>
+                     </filterbar:control> 
+                  </filterbar:FilterGroupItem>
+                    <filterbar:FilterGroupItem label="Mrp Group" id="idMrpgrp" visibleInFilterBar="true" groupName="group1" name="Mrp Group">
+                     <filterbar:control>
+                           <VBox class="clMrpgrp">
+						   <!-- <Label id="idProd" text="Product"></Label> -->
+                        <MultiInput id="MrpgrpInput" tokenUpdate="tokenChange"  showValueHelp="true" showSuggestion="true"
+                            valueHelpOnly="true"
+                           valueHelpRequest="handleValueHelp" />     
+                    </VBox>
+                     </filterbar:control> 
+                  </filterbar:FilterGroupItem>

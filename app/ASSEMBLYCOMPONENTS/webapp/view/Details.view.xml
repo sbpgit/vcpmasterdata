@@ -1,0 +1,118 @@
+<mvc:View xmlns:filterbar="sap.ui.comp.filterbar" controllerName="vcpapp.assemblycomponents.controller.Details"
+    xmlns:mvc="sap.ui.core.mvc" xmlns:f="sap.f" xmlns:core="sap.ui.core" 
+    xmlns:layout="sap.ui.layout" xmlns:form="sap.ui.layout.form" xmlns:u="sap.ui.unified" 
+    xmlns="sap.m">
+    <Page  navButtonPress="onNavBack" showNavButton="true" >
+       <f:DynamicPage id="dynamicPage1ASCM">
+      <f:title>
+         <f:DynamicPageTitle>
+            <f:heading>
+              <Title text="{detailView>/selectedItem/COMP_DESC}" level="H2"/>
+            </f:heading>
+            <!-- <f:expandedContent> -->
+               <!-- <Text text="{detailView>/selectedItem/PROD_DESC}"/>
+               <Text text="{detailView>/selectedItem/LOTSIZE_KEY}"/> -->
+
+            <!-- </f:expandedContent> -->
+            <f:content>
+               <OverflowToolbar>
+               </OverflowToolbar>
+            </f:content>
+            <f:actions>
+               <ToolbarSpacer/>
+               <!-- <Button  id="btnASCM" text="Back" press="onNavBack"/> -->
+               <!-- <Button icon="sap-icon://excel-attachment" tooltip ="export table" press=""/>
+					<Button icon ="sap-icon://dropdown" tooltip =""/> -->
+            </f:actions>
+         </f:DynamicPageTitle>
+      </f:title>
+      <f:header>
+         <f:DynamicPageHeader pinnable="true">
+            <!-- <layout:HorizontalLayout allowWrapping="true"> -->
+               <!-- <layout:VerticalLayout class="sapUiMediumMarginEnd"> -->
+                  <!-- <ObjectAttribute title="Lot Size" text="{detailView>/selectedItem/LOT_SIZE}"/> -->
+                  <!-- <ObjectAttribute  text="{detailView>/selectedItem/PROD_DESC}"/> -->
+                  <!-- <ObjectAttribute title="Lot Size Key" text= "{detailView>/selectedItem/LOTSIZE_KEY}"/> -->
+               <!-- </layout:VerticalLayout> -->
+              
+            <!-- </layout:HorizontalLayout> -->
+         </f:DynamicPageHeader>
+      </f:header>
+      <f:content>
+        <VBox class="sapUiSmallMargin">
+        <form:SimpleForm 
+            id="SimpleFormChangeColumn_oneGroupASCM"
+            editable="false"
+            layout="ColumnLayout"
+            title="Location Products"
+            labelSpanXL="4"
+            labelSpanL="6"
+            labelSpanM="12"
+            labelSpanS="12">
+            <form:content>
+                <Label text="Location ID">
+                <!-- <layoutData>
+                        <form:ColumnElementData cellsSmall="4" cellsLarge="4" />
+                    </layoutData> -->
+                    </Label>
+                <Text text="{detailView>/selectedItem/LOCATION_ID}">
+                 <!-- <layoutData>
+                        <form:ColumnElementData cellsSmall="4" cellsLarge="4" />
+                    </layoutData> -->
+                
+                </Text>
+                <Label text="Location Description">
+                <!-- <layoutData>
+                        <form:ColumnElementData cellsLarge="12" />
+                    </layoutData> -->
+                
+            </Label>
+                <Text text="{detailView>/selectedItem/LOCATION_DESC}">
+                <!-- <layoutData>
+                        <form:ColumnElementData  cellsLarge="12" />
+                    </layoutData> -->
+                
+                </Text>
+                
+                <Label text="Assembly"/>
+                 <Text text="{detailView>/selectedItem/ASSEMBLY}"/>
+                 <Label text="Assembly Decription:">
+                 <!-- <layoutData>
+                        <form:ColumnElementData cellsSmall="4" cellsLarge="4" />
+                    </layoutData> -->
+                 
+                 </Label>
+                <Text text="{detailView>/selectedItem/ASMB_DESC}">
+                   <!-- <layoutData>
+                        <form:ColumnElementData cellsSmall="4" cellsLarge="4" />
+                    </layoutData> -->
+                
+                
+                </Text>
+
+                 <Label text="Component"/>
+                <Text text="{detailView>/selectedItem/COMPONENT}"/>
+                <Label text="Component Type"/>
+                <Text text="{detailView>/selectedItem/COMP_TYPE}"/>
+            
+
+                <Label text="Component Description"/>
+                <Text text="{detailView>/selectedItem/COMP_DESC}"/>
+                 <Label text="Component Quantity"/>
+                <Text text="{detailView>/selectedItem/COMP_QTY}"/>
+
+                
+                <Label text="Valid From"/>
+                <Text text="{detailView>/selectedItem/VALID_FROM}"/>
+                <Label text="Valid To"/>
+                <Text text="{detailView>/selectedItem/VALID_TO}"/>
+                
+                   
+            
+            </form:content>
+        </form:SimpleForm>
+    </VBox>
+      </f:content>
+   </f:DynamicPage>
+  </Page>
+</mvc:View>

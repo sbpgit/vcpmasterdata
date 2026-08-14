@@ -1,0 +1,19 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:form="sap.ui.layout.form" xmlns:core="sap.ui.core">
+    <SelectDialog 
+        id="prodSlctListLP" 
+        title="Partial Product" 
+        rememberSelections="true"
+        search="handleSearch" 
+        liveChange="handleSearch"
+        confirm="handleSelection" 
+        cancel="handleClose" 
+        multiSelect="true"  
+        contentWidth="420px" 
+        items="{path: '/results'}"
+        selectionChange="handleRowSelectionChange" 
+        >
+        
+        <StandardListItem title="{PRODUCT_ID}" description="{PROD_DESC}" type="Active"/>
+    </SelectDialog>
+</core:FragmentDefinition>
+

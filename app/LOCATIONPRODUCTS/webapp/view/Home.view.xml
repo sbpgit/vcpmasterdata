@@ -1,0 +1,261 @@
+<mvc:View xmlns:filterbar="sap.ui.comp.filterbar" controllerName="vcpapp.locationproduts.controller.Home"
+    xmlns:mvc="sap.ui.core.mvc" xmlns:f="sap.f" xmlns:core="sap.ui.core" xmlns:l="sap.ui.layout"
+	    xmlns:t="sap.ui.table"
+    xmlns="sap.m" xmlns:smartTable="sap.ui.comp.smarttable" 	xmlns:sfb="sap.ui.comp.smartfilterbar"
+	xmlns:sv="sap.ui.comp.smartvariants" xmlns:m="sap.m"	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	
+    	<f:DynamicPage id="dynamicPage" headerPinned="true">
+		
+		
+		
+    	<f:title>
+				<f:DynamicPageTitle>
+					<f:heading>
+					<!-- <HBox >
+					<m:VariantManagement id="idMatList123LP" select="handleSelectPress" save="onCreate"	manage="onManage" supportFavorites="false" 
+							showFooter="true"	popoverTitle="My Views" items="{path: '/items12'}" creationAllowed="true" 
+							supportPublic="true" supportApplyAutomatically="false" manageCancel="onManageCancel" cancel="onNameCancel" visible="true" >
+							<items>
+							<m:VariantItem key="{VARIANTID}" text="{VARIANTNAME}"  author="{USER}" visible="true" 
+							remove="{path:'REMOVE', formatter:'.formatter.formatRemove'}" sharing="{path:'SCOPE', formatter:'.formatter.formatScope'}"
+							changeable="{path:'CHANGE', formatter:'.formatter.formatChange'}" rename="false" enabled="{path:'ENABLE', formatter:'.formatter.formatEnable'}"/>
+								</items>
+						</m:VariantManagement>
+					</HBox> -->
+
+					</f:heading>
+					<f:actions>
+						<Button class="classHdr" icon="sap-icon://sys-help" id="idNavLD" press="onNavPress" type="Emphasized" tooltip="Help Document"/>
+					</f:actions>
+					<f:navigationActions>
+               <!-- <ToggleButton id="idDropDown1" icon="sap-icon://navigation-down-arrow" press="onDropDownPress" />	 -->
+					</f:navigationActions>
+				</f:DynamicPageTitle>
+			</f:title>
+      <f:header>
+	
+	
+         <f:DynamicPageHeader>
+		 
+		 	   <filterbar:FilterBar id="filterBarLP" search="onGo" showClearOnFB="true" clear="onClear" useToolbar="false" showGoOnFB="true">
+		 <filterbar:filterGroupItems>
+            <filterbar:FilterGroupItem  visibleInFilterBar="true"  groupName="group1"   name="SEARCH">
+                     <filterbar:control >
+                     <SearchField id="searchLP" liveChange="onSearch" search="tableSearch"></SearchField>
+                       
+                     </filterbar:control>
+                  </filterbar:FilterGroupItem>
+              
+                  <filterbar:FilterGroupItem label="Locations" id="idLocLP"  visibleInFilterBar="true"  groupName="group1" name="Locations">
+                     <filterbar:control>
+                         <VBox class="clProduct">
+						 <!-- <Label id="idLoc" text="Location"></Label> -->
+                        <MultiInput id="locInput" tokenUpdate="tokenChange" textFormatMode="KeyValue" showValueHelp="true" showSuggestion="true"
+                            valueHelpOnly="true"
+                           valueHelpRequest="handleValueHelp" />
+                    </VBox>
+                     </filterbar:control>
+                  </filterbar:FilterGroupItem>
+                  <filterbar:FilterGroupItem label="Products" id="idProdLP" visibleInFilterBar="true" groupName="group1" name="Products">
+                     <filterbar:control>
+                           <VBox class="clProduct">
+						   <!-- <Label id="idProd" text="Product"></Label> -->
+                        <MultiInput id="prodInput" tokenUpdate="tokenChange"  showValueHelp="true" showSuggestion="true"
+                            valueHelpOnly="true"
+                           valueHelpRequest="handleValueHelp" />     
+                    </VBox>
+                     </filterbar:control> 
+                  </filterbar:FilterGroupItem>
+
+                  <filterbar:FilterGroupItem label="MRP Type" id="idMrpType" visibleInFilterBar="true" groupName="group1" name="MRP Type">
+                     <filterbar:control>
+                           <VBox class="clMrpType">
+						   <!-- <Label id="idProd" text="Product"></Label> -->
+                        <MultiInput id="MrpTypeInput" tokenUpdate="tokenChange"  showValueHelp="true" showSuggestion="true"
+                            valueHelpOnly="true"
+                           valueHelpRequest="handleValueHelp" />     
+                    </VBox>
+                     </filterbar:control> 
+                  </filterbar:FilterGroupItem>
+                    <filterbar:FilterGroupItem label="MRP Group" id="idMrpgrp" visibleInFilterBar="true" groupName="group1" name="MRP Group">
+                     <filterbar:control>
+                           <VBox class="clMrpgrp">
+						   <!-- <Label id="idProd" text="Product"></Label> -->
+                        <MultiInput id="MrpgrpInput" tokenUpdate="tokenChange"  showValueHelp="true" showSuggestion="true"
+                            valueHelpOnly="true"
+                           valueHelpRequest="handleValueHelp" />     
+                    </VBox>
+                     </filterbar:control> 
+                  </filterbar:FilterGroupItem>
+                   
+               </filterbar:filterGroupItems>
+            </filterbar:FilterBar>
+			 </f:DynamicPageHeader>
+      </f:header>
+	 
+      <f:content>
+
+	    <t:Table
+                                id="reviewTableLP"
+                                rows="{path: '/results'}"
+                               rowsUpdated="onReviewsLoaded"
+                                selectionMode="None"
+                                enableColumnReordering="true"
+                                alternateRowColors="false"
+                                class="sapUiSizeCompact">
+                        <t:extension>
+                                <OverflowToolbar>
+                                    <Title text="Location Products{viewModel>/tableCount}" level="H3" />
+                                    <ToolbarSpacer/>
+                                    <!-- <Button text="Export to Excel" icon="sap-icon://excel-attachment" press=".onExportExcel"/> -->
+                                    <Button icon="sap-icon://action-settings" press="onSettings"/>
+                                </OverflowToolbar>
+                            </t:extension>
+                                <t:columns>
+                                    <!-- Configurable Product -->
+              <t:Column
+                            sortProperty="LOCATION_ID"
+                            filterProperty="LOCATION_ID" width="8rem"
+                            
+                        >
+                            <t:label>
+                                <Label text="Location" />
+                            </t:label>
+                            <t:template>
+                                <Text text="{LOCATION_ID}"></Text>
+                            </t:template>
+                        </t:Column>
+
+                                    <t:Column sortProperty="LOCATION_DESC" filterProperty="LOCATION_DESC" >
+                                        <Label text="Location Description" />
+                                        <t:template>
+                                        <Text text="{LOCATION_DESC}"></Text>
+                                        </t:template>
+                                    </t:Column>
+                                    <t:Column sortProperty="PRODUCT_ID" filterProperty="PRODUCT_ID" >
+                                        <Label text="Product" />
+                                        <t:template>
+                                           <Text text="{PRODUCT_ID}"></Text>
+                                        </t:template>
+                                    </t:Column>
+ 
+                                
+                                    <t:Column sortProperty="PROD_DESC" filterProperty="PROD_DESC" >
+                                        <Label text="Product Decription" />
+                                        <t:template>
+                                             <Text text="{PROD_DESC}"></Text>
+                                        </t:template>
+                                    </t:Column>
+                                       <t:Column sortProperty="MRP_TYPE" filterProperty="MRP_TYPE"  width="8rem" >
+                                        <Label text="MRP Type" />
+                                        <t:template>
+                                             <Text text="{MRP_TYPE}"></Text>
+                                        </t:template>
+                                    </t:Column>
+                                       <t:Column sortProperty="MRP_GROUP" filterProperty="MRP_GROUP"  width="8rem" >
+                                        <Label text="MRP Group" />
+                                        <t:template>
+                                             <Text text="{MRP_GROUP}"></Text>
+                                        </t:template>
+                                    </t:Column>
+                                       <t:Column sortProperty="LOTSIZE_KEY" filterProperty="LOTSIZE_KEY" visible="false" >
+                                        <Label text="Lot Size Key" />
+                                        <t:template>
+                                             <Text text="{LOTSIZE_KEY}"></Text>
+                                        </t:template>
+                                    </t:Column>
+                                       <t:Column sortProperty="LOT_SIZE" filterProperty="LOT_SIZE" visible="false" >
+                                        <Label text="Lot Size" />
+                                        <t:template>
+                                             <Text text="{LOT_SIZE}"></Text>
+                                        </t:template>
+                                    </t:Column>
+                                       <t:Column sortProperty="PROCUREMENT_TYPE" filterProperty="PROCUREMENT_TYPE" visible="false" >
+                                        <Label text="Procurement Type" />
+                                        <t:template>
+                                             <Text text="{PROCUREMENT_TYPE}"></Text>
+                                        </t:template>
+                                    </t:Column>
+                                     <t:Column sortProperty="PLANNING_STRATEGY" filterProperty="PLANNING_STRATEGY" visible="false" >
+                                        <Label text="Planning Strategy" />
+                                        <t:template>
+                                             <Text text="{PLANNING_STRATEGY}"></Text>
+                                        </t:template>
+                                    </t:Column>
+                                </t:columns>
+                            </t:Table>
+	   
+        <!-- <Table id="reviewTableLP" class="sapUiTinyMarginTop" width="auto" updateFinished="onReviewsLoaded" growing="true" growingThreshold="10"
+		growingScrollToLoad="true" selectionChange ="onPressNavigation" items="{path: '/results'}" sticky="ColumnHeaders,HeaderToolbar">
+	 <headerToolbar>
+			<Toolbar id="locprodLP">
+				<Title text="Location-Product"/>
+				<Label text="{viewModel>/tableCount}" class="sapUiTinyMarginBegin"/>
+				<ToolbarSpacer/>
+				<Button icon="sap-icon://action-settings" press="onSettings">
+		</Button>
+		<OverflowToolbarMenuButton tooltip="Export" type="Transparent" text="Export" buttonMode="Split" icon="sap-icon://excel-attachment" defaultAction="onDownload" useDefaultActionOnly="true">
+		<menu>
+			<Menu itemSelected="onMenuAction">
+            <MenuItem text="Export" />
+            <MenuItem text="Export As" />
+            </Menu>
+     </menu>
+</OverflowToolbarMenuButton>
+			</Toolbar>
+		</headerToolbar>
+		<columns>
+			<Column id="ratingIndicatorColumnLP" width="6rem" minScreenWidth="Tablet" demandPopin="true" popinDisplay="Inline" hAlign="Left" vAlign="Top">
+				<header>
+					<Label  text="Location"/>
+				</header>
+			</Column>
+			<Column id="commentColumnLP" width="55%" minScreenWidth="Tablet" demandPopin="true" hAlign="Left" vAlign="Top">
+					<Text id="loc" text="Location Description"/>
+			</Column>
+			<Column  width="8rem" minScreenWidth="Tablet" demandPopin="true" hAlign="Left" vAlign="Top">
+				<Text text="Product"/>
+			</Column>
+			<Column  width="8rem" minScreenWidth="Tablet" demandPopin="true" hAlign="Left" vAlign="Top">
+				<Text  text="Product-Decription"/>
+			</Column>
+			<Column  width="8rem" minScreenWidth="Tablet" demandPopin="true" hAlign="Left" vAlign="Top">
+				<Text  text="Mrp Type"/>
+			</Column>
+			<Column  width="8rem" minScreenWidth="Tablet" demandPopin="true" hAlign="Left" vAlign="Top">
+				<Text  text="Mrp Group"/>
+			</Column>
+			<Column  width="8rem" minScreenWidth="Tablet" demandPopin="true" hAlign="Left" vAlign="Top">
+				<Text  text="Lot Size Key"/>
+			</Column>
+			<Column  width="8rem" minScreenWidth="Tablet" demandPopin="true" hAlign="Left" vAlign="Top">
+				<Text  text="Lot Size"/>
+			</Column>
+			<Column  width="8rem" minScreenWidth="Tablet" demandPopin="true" hAlign="Left" vAlign="Top">
+				<Text  text="Procurement Type"/>
+			</Column>
+			<Column  width="8rem" minScreenWidth="Tablet" demandPopin="true" hAlign="Left" vAlign="Top">
+				<Text  text="Planning Strategy"/>
+			</Column>
+		</columns>
+		<items>
+		<ColumnListItem id="reviewListItemLP" type="Navigation" press="onItemPress">
+			<cells>
+			 <Text text="{LOCATION_ID}" />
+			 <Text text="{LOCATION_DESC}"/>
+             <Text text="{PRODUCT_ID}"/>
+			 <Text text="{PROD_DESC}" />
+			 <Text text="{MRP_TYPE}" />
+			 <Text text="{MRP_GROUP}" />
+			 <Text text="{LOTSIZE_KEY}"/>
+			 <Text text="{LOT_SIZE}" />
+			 <Text text="{PROCUREMENT_TYPE}" />
+			 <Text text="{PLANNING_STRATEGY}" />
+			</cells>
+		</ColumnListItem>
+		</items>
+		 
+	</Table> -->
+</f:content>
+</f:DynamicPage>
+</mvc:View>

@@ -1,0 +1,377 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    controllerName="vcpconfigprod.controller.BillofMat"
+    xmlns:t="sap.ui.table"
+    xmlns:tnt="sap.tnt"
+    xmlns:ui="sap.ui.codeeditor"
+>
+    <VBox height="100%" width="100%">
+        <HBox id="_IDGenHBox1" height="100%" width="100%">
+            <t:TreeTable
+                visibleRowCountMode="Interactive"
+                id="bomTree"
+                rows="{path:'/items', parameters: {arrayNames:['children']}}"
+                selectionMode="None"
+                class="mainHBox"
+                enableSelectAll="false"
+                ariaLabelledBy="title"
+                busyIndicatorDelay="0"
+                
+            >
+                <t:extension>
+                <ObjectHeader visible="false"	
+                class="stickyHeader"	
+                condensed="true"
+		        title="{viewModel>/prdIdDesc}"		
+		        number="{
+			        parts:[{path:'viewModel>/locIdDesc'}]			
+		            }"
+		numberUnit="{viewModel>/locId}"
+        numberState="Information"
+		 >
+		<ObjectAttribute text="{viewModel>/prdId}  {viewModel>/accessNode}" />		
+
+	</ObjectHeader>
+                 <!-- <Toolbar  class="stickToolBar">
+                    <ToolbarSpacer />
+                    <Title text="Test" id="idSelConfigPrdct"></Title>
+                    <ToolbarSpacer/>
+                    </Toolbar> -->
+                    <OverflowToolbar height="3rem" class="stickToolBar">
+                    <!-- <ToolbarSpacer /> -->
+                        <FlexBox justifyContent="SpaceBetween">
+                            <SearchField
+                                id="asmbSearch"
+                                width="17rem"
+                                search="onSearchAsmb"
+                                placeholder="Assembly/Description/Location"
+                                tooltip="Search Assembly/Description/Location"
+                            />
+                            <FlexBox                              
+                                id="hDates"
+                                visible="true"
+                                justifyContent="Center"
+                                alignContent="Center"
+                                alignItems="Center"
+                            >
+                            <Label text="    "/>
+                             <Label class="label" text="  Valid From: "  />
+                                <DatePicker
+                                    class="sapUiTinyMarginBegin"
+                                    id="dtValidFrom"
+                                    placeholder="Valid From"
+                                    displayFormat="yyyy-MM-dd"
+                                    valueFormat="yyyy-MM-dd"
+                                    change="handleValidityChange"
+                                    width="120px"
+                                />
+                             <Label text="Valid To: " class="sapUiSmallMarginBegin" />
+                                <DatePicker
+                                    class="sapUiTinyMarginBegin"
+                                    id="dtValidTO"
+                                    placeholder="Valid To"
+                                    displayFormat="yyyy-MM-dd"
+                                    valueFormat="yyyy-MM-dd"
+                                    change="handleValidityChange"
+                                    width="120px"
+                                />
+                            </FlexBox>
+                            <FlexBox  justifyContent="Center" alignContent="Center" alignItems="Center">
+                            <Button
+                                icon="sap-icon://product"
+                                type="Accept"
+                                tooltip="Configurable Product"
+                                class="sapUiTinyMarginBegin"
+                              
+                                press="filterTreeData('CONFIGURABLE')"
+                            />
+                            <!-- <Label text="Configurable Product |" /> -->
+                            <Button
+                                icon="sap-icon://sap-box"
+                                class="sapUiTinyMarginBegin clsPhantom"
+                                type="Neutral"
+                                tooltip="Phantom"
+                                press="filterTreeData('PHANTOM_IND')"
+                            />
+                            <!-- <Label text="Phantom |" /> -->
+                            <Button
+                                icon="sap-icon://tree"
+                                class="sapUiTinyMarginBegin "
+                                type="Attention"
+                                tooltip="Class"
+                                press="filterTreeData('CLASS_FLG')"
+                            />
+                         
+                                           
+
+                            
+                            <!-- <Label text="Class" /> -->
+                            <Button
+                                icon="sap-icon://refresh"
+                                class="sapUiTinyMarginBegin "
+                                type="Emphasized"
+                                tooltip="Refresh"
+                                press="filterTreeData('R')"
+                            />
+
+
+
+                            </FlexBox>
+                        </FlexBox>
+                        <!-- <Button
+                            class="hdrBtnMarginHdr sapUiSmallMarginBegin"
+                            icon="sap-icon://sys-help"
+                            id="idNav1"
+                            press="onNavPress"
+                            type="Emphasized"
+                            tooltip="Help Document"
+                        /> -->
+                    </OverflowToolbar>
+                   
+                </t:extension>
+                <t:columns>
+                    <t:Column
+                        id="_IDGenColumn1"
+                        name="ASSEMBLY"
+                        width="28%"
+                        sortProperty="ASSEMBLY"
+                        filterProperty="ASSEMBLY"
+                    >
+                        <Label
+                            id="_IDGenLabel1"
+                            design="Bold"
+                            text="{i18n>Asmb}"
+                        />
+                        <t:template>
+                            <HBox>
+                                <Link
+                                    id="_IDGenLink1"
+                                    text="{ASSEMBLY}"
+                                    press="openObjDep"
+                                    tooltip="Parent - {PRODUCT_ID}"
+                                    enabled="{= ${OBJ_DEP} !== ''}"
+                                    class="sapUiTinyMarginTop sapUiTinyMarginEnd"
+                                />
+                                <Button
+                                    visible="{= ${CONFIGURABLE} === 'X'}"
+                                    id="configProd"
+                                    icon="sap-icon://product"
+                                    type="Accept"
+                                    tooltip="Configurable Product"
+                                />
+                                <Button
+                                    visible="{= ${PHANTOM_IND} === 'X'}"
+                                    id="Phantom"
+                                    icon="sap-icon://sap-box"
+                                    class="sapUiTinyMarginBegin"
+                                    type="Neutral"
+                                    tooltip="Phantom"
+                                />
+                                <Button
+                                    visible="{= ${CLASS_FLG} === 'X'}"
+                                    id="Class"
+                                    icon="sap-icon://tree"
+                                    class="sapUiTinyMarginBegin classIcon"
+                                    type="Attention"
+                                    tooltip="Class"
+                                />
+                                <Button
+                                    id="ExpandAll"
+                                    icon="sap-icon://expand-all"
+                                    press="expandBelowNodes"
+                                    visible="{= ${children}.length > 0 }"
+                                    class="sapUiTinyMarginBegin"
+                                    type="Default"
+                                    tooltip="Expand All"
+                                />
+                            </HBox>
+                        </t:template>
+                    </t:Column>
+                    <t:Column
+                        id="_IDGenColumn2"
+                        sortProperty="COMP_DESC"
+                        filterProperty="COMP_DESC"
+                        width="auto"
+                    >
+                        <Label
+                            id="_IDGenLabel2"
+                            design="Bold"
+                            text="{i18n>desc}"
+                        />
+                        <t:template>
+                            <Text
+                                id="_IDGenText2"
+                                text="{COMP_DESC}"
+                                wrapping="false"
+                            />
+                        </t:template>
+                    </t:Column>
+                    <t:Column
+                        id="_IDGenColumn3"
+                        sortProperty="LOCATION_ID"
+                        width="7%"
+                        filterProperty="LOCATION_ID"
+                    >
+                        <Label
+                            id="_IDGenLabel3"
+                            design="Bold"
+                            text="{i18n>Loc}"
+                        />
+                        <t:template>
+                            <Text
+                                id="_IDGenText3"
+                                text="{LOCATION_ID}"
+                                wrapping="false"
+                            />
+                        </t:template>
+                    </t:Column>
+                    <t:Column
+                        id="_IDGenColumnNode"
+                        sortProperty="STRUC_NODE"
+                        width="auto"
+                        filterProperty="STRUC_NODE"
+                        class="sapUiTinyMarginTopBottom"
+                    >
+                        <Label
+                            id="_IDGenLabelNode"
+                            design="Bold"
+                            text="{i18n>sNode}"
+                        />
+                        <t:template>
+                            <Text
+                                id="_IDGenTextNode"
+                                text="{path: 'STRUC_NODE', formatter: '.addLineBreaks'}"
+                                wrapping="false"
+                            />
+                        </t:template>
+                    </t:Column>
+                    <t:Column
+                        id="_IDGenColumn4"
+                        hAlign="End"
+                        sortProperty="COMP_QTY"
+                        width="10%"
+                        filterProperty="COMP_QTY"
+                    >
+                        <Label
+                            id="_IDGenLabel4"
+                            design="Bold"
+                            text="{i18n>qty}"
+                        />
+                        <t:template>
+                            <Text
+                                id="_IDGenText4"
+                                text="{COMP_QTY}"
+                                wrapping="false"
+                            />
+                        </t:template>
+                    </t:Column>
+                    <t:Column
+                        id="_IDGenColumnvalidFrom"
+                        hAlign="Begin"
+                        sortProperty="VALID_FROM"
+                        filterProperty="VALID_FROM"
+                        width="9%"
+                    >
+                        <Label
+                            id="_IDGenLabelvalidFrom"
+                            design="Bold"
+                            text="{i18n>validFrom}"
+                        />
+                        <t:template>
+                            <Text
+                                id="_IDGenTextvalidFrom"
+                                text="{VALID_FROM}"
+                                wrapping="false"
+                            />
+                        </t:template>
+                    </t:Column>
+                    <t:Column
+                        id="_IDGenColumnvalidTo"
+                        hAlign="Begin"
+                        sortProperty="VALID_To"
+                        filterProperty="VALID_To"
+                        width="9%"
+                    >
+                        <Label
+                            id="_IDGenLabelvalidTo"
+                            design="Bold"
+                            text="{i18n>validTo}"
+                        />
+                        <t:template>
+                            <Text
+                                id="_IDGenTextvalidTo"
+                                text="{VALID_TO}"
+                                wrapping="false"
+                            />
+                        </t:template>
+                    </t:Column>
+                </t:columns>
+            </t:TreeTable>
+
+            <VBox
+                id="vDepNav"
+                visible="false"
+                class="customBox"
+            >
+                <Button
+                    text=""
+                    icon="sap-icon://decline"
+                    id="dragButton"
+                    tooltip="Close"
+                    class="clsSlider"
+                    press="closeSideNav"
+                />
+                <HBox
+                    class="sapUiTinyMarginBegin  headerBox sapUiTinyMarginBottom"
+                >
+                    <Text
+                        id="idObjHeader"
+                        text=""
+                    />
+                </HBox>
+                <SearchField
+                    id="charSearch"
+                    liveChange="oncharSearch"
+                    placeholder="{i18n>placeholder1}"
+                />
+                 <VBox
+                    height="100%"
+                    class="innerScrollWrapper">
+                
+                <Table
+                    id="idChartab"
+                    items="{path: '/results',sorter: { path: 'LINE_NO', descending: false, group: '.getGroup' }}"
+                    sticky="ColumnHeaders"
+                >
+                    <columns>
+                        <Column
+                            id="_IDGenColumn61"
+                            hAlign="Begin"
+                        >
+                            <Text
+                                id="_IDGenText61"
+                                text=""
+                            />
+                        </Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem id="_IDGenColumnListItem1">
+                            <cells>
+                                <ui:CodeEditor
+                                    type="text"
+                                    id="codeEditor"
+                                    value='{LINE}'
+                                    editable="false"
+                                        />
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </VBox>
+            </VBox>
+        </HBox>
+   </VBox>
+</mvc:View>

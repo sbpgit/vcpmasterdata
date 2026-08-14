@@ -1,0 +1,93 @@
+<core:FragmentDefinition xmlns:form="sap.ui.layout.form" xmlns="sap.m" xmlns:core="sap.ui.core">
+    <Dialog id="idClassPPT" title="New Product" titleAlignment="Center" >
+        <content>
+            <VBox  >
+                <!-- Filters Section -->
+                <Panel id="idprodPanelPPT" expandable="true" expanded="true" headerText="Product Details" width="auto" class="boldText">
+                    <form:SimpleForm id="idSimpleFormToolbarPPT" editable="true" layout="ResponsiveGridLayout"
+                        labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="4" adjustLabelSpan="false"
+                        emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="1"
+                        columnsM="1" singleContainerFullSize="false">
+                        <form:content>
+                            <Label text="Location" required="true"></Label>
+                            <Input id="idlocPPT" value="" width="180px" placeholder="Location" showValueHelp="true"
+                                valueHelpOnly="true" valueHelpRequest=".handleValueHelp"></Input>
+                            <Label text="Product" required="true"></Label>
+                            <Input id="idProdPPT" value="" width="180px" placeholder="Product" />
+                            <Label text="Product Desc."></Label>
+                            <Input id="idProdDescPPT" value="" width="180px" placeholder="Product Desc." maxLength="40" />
+                            <Label text="Configurable Product" required="true"></Label>
+                            <Input id="idrefprodPPT" value="" width="180px" placeholder="Configurable Product"
+                                showValueHelp="true" valueHelpOnly="true" valueHelpRequest=".handleValueHelp" />
+                        </form:content>
+                    </form:SimpleForm>
+                </Panel>
+                
+                <!-- Product Configurations Section -->
+                <Table id="idCharListPPT" items="{/results}">
+                    <headerToolbar>
+                        <Toolbar>
+                            <ToolbarSpacer/>
+                            <Text text="Product Configurations" class="boldText" />
+                            <ToolbarSpacer/>
+                            <Button id="idAddFragPPT" text="Add Product Characteristics" press="handleValueHelp" type="Emphasized" />
+                        </Toolbar>
+                    </headerToolbar>
+                    <columns>
+                        <Column hAlign="Center">
+                            <Text text="Class" />
+                        </Column>
+                        <Column hAlign="Center" visible="false">
+                            <Text text="{i18n>classvalue}" />
+                        </Column>
+                        <Column hAlign="Center">
+                            <Text text="Characteristic"/>
+                        </Column>
+                        <Column hAlign="Center" visible="false">
+                            <Text text="{i18n>charvalue}"/>
+                        </Column>
+                        <Column hAlign="Center">
+                            <Text text="Characteristic Value"/>
+                        </Column>
+                        <Column hAlign="Center" visible="false">
+                            <Text text="{i18n>charvalNum}"/>
+                        </Column>
+                        <Column hAlign="Center">
+                            <Text text=""/>
+                        </Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem>
+                            <cells>
+                                <Text text="{CLASS_NAME}" />
+                                <Text text="{CLASS_NUM}" />
+                                <Text text="{CHAR_NAME}" />
+                                <Text text="{CHAR_NUM}" />
+                                <Text text="{CHAR_VALUE}" />
+                                <Text text="{CHARVAL_NUM}" />
+                                <Button id="idDelPPT" icon="sap-icon://delete" tooltip="Delete" press="onCharDel" iconDensityAware="false" type="Transparent"/>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </VBox>
+        </content>
+        <footer>
+            <Toolbar>
+                <ToolbarSpacer/>
+                <Button type="Emphasized" text="Save" press="onProdSave" 
+                visible="{
+                    parts: [
+                        { path: 'createModel>/LOCATION_SELECTED' },
+                        { path: 'createModel>/REF_PROD_SELECTED' },
+                        { path: 'createModel>/CREATE_ALLOWED' }
+                    ],
+                    formatter: '.formatter.enableSaveBySelection'
+                }"/>
+ 
+                <!-- <Button type='Emphasized' text="Save" press="onProdSave"></Button> -->
+                <Button type="Reject" text="Close" press="onCloseProd"></Button>
+            </Toolbar>
+        </footer>
+    </Dialog>
+</core:FragmentDefinition>

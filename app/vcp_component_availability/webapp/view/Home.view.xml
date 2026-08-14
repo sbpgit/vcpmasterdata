@@ -1,0 +1,94 @@
+<mvc:View controllerName="vcpapp.vcpcompconstraints.controller.Home" xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m" xmlns:ux="sap.uxap" xmlns:l="sap.ui.layout" xmlns:t="sap.ui.table" xmlns:m="sap.m" xmlns:u = "sap.ui.unified">
+    <ux:ObjectPageLayout id="ObjectPageLayoutCA">
+        <ux:headerTitle>
+            <ux:ObjectPageDynamicHeaderTitle>
+               <ux:expandedHeading>
+						<!-- <HBox>
+							<m:VariantManagement id="idMatListCA" select="handleSelectPress" save="onCreate"	manage="onManage" supportFavorites="false" 
+							showFooter="true"	popoverTitle="My Views" items="{path: '/items12'}" creationAllowed="true" 
+							supportPublic="true" supportApplyAutomatically="false" manageCancel="onManageCancel" cancel="onNameCancel" visible="true" >
+							<items>
+							<m:VariantItem key="{VARIANTID}" text="{VARIANTNAME}"  author="{USER}" visible="true" 
+							remove="{path:'REMOVE', formatter:'.formatter.formatRemove'}"
+							 sharing="{path:'SCOPE', formatter:'.formatter.formatScope'}"
+							changeable="{path:'CHANGE', formatter:'.formatter.formatChange'}" 
+							rename="false" enabled="{path:'ENABLE', formatter:'.formatter.formatEnable'}"/>
+								</items>
+						</m:VariantManagement>
+						</HBox> -->
+					</ux:expandedHeading>
+					<ux:snappedHeading>
+					</ux:snappedHeading>
+					<ux:navigationActions>
+						<Button class="classHdr" icon="sap-icon://sys-help" id="idNavCA" press="onNavPress" type="Emphasized" tooltip="Help Document"/>
+					</ux:navigationActions>
+            </ux:ObjectPageDynamicHeaderTitle>
+        </ux:headerTitle>
+        <ux:headerContent>
+            <HBox>
+                <FlexBox wrap="Wrap" fitContainer="true">
+                    <l:Grid defaultSpan="L2 M6 S12">
+                        <VBox >
+                            <Label text="" />
+                            <SearchField id="headSearchCA" liveChange="onSearchCompReq" placeholder="{i18n>search}"
+                                search="onSearchCompReq" />
+                        </VBox>
+                        <VBox>
+                            <Label text="{i18n>location}" id="LocCA" required="true" />
+                            <Input id="idlocCA" value="" placeholder="{i18n>loc}" showValueHelp="true"
+                                valueHelpOnly="true" valueHelpRequest="locationValueHelp" />
+                        </VBox>
+                        <VBox>
+                            <Label text="{i18n>from}" required="true" />
+                            <DatePicker id="fromDateCA" value="" displayFormat="yyyy-MM-dd" valueFormat="yyyy-MM-dd"
+                                change="handleDateChange" />
+                        </VBox>
+                        <VBox>
+                            <Label text="{i18n>to}" required="true" />
+                            <DatePicker id="toDateCA" value="" valueFormat="yyyy-MM-dd" displayFormat="yyyy-MM-dd"
+                                change="handleDateChange" />
+                        </VBox>
+                        <VBox>
+                          <Label text=""></Label>
+	                      <CheckBox text="{i18n>critical}" selected="false" id="chkCriticalCA" select="criticalChange"/>    
+                        </VBox>
+                        <VBox>
+                          <Label text=""></Label>
+                         <HBox>
+                         <Button text="{i18n>Go}" type="Emphasized" press="onGetData" tooltip="{i18n>goTooltip}"
+                            class="sapUiTinyMarginEnd" />
+                         <Button text="{i18n>reset}" type="Transparent" press="onResetDate"
+                            tooltip="{i18n>resetTooltip}" />
+                         </HBox>
+                        </VBox>
+                    </l:Grid>
+                </FlexBox>
+            </HBox>
+        </ux:headerContent>
+        <ux:sections>
+            <ux:ObjectPageSection class="margin0">
+                <ux:subSections>
+                    <ux:ObjectPageSubSection>
+                        <ux:blocks>
+                            <t:Table id="idCompReqCA" fixedColumnCount="1" selectionMode="None" alternateRowColors="true"
+                                enableSelectAll="false" rowsUpdated="tableRowsUpdate" visibleRowCount="8">
+                                <t:columns>
+                                </t:columns>
+                            </t:Table>
+                        </ux:blocks>
+                    </ux:ObjectPageSubSection>
+                </ux:subSections>
+            </ux:ObjectPageSection>
+        </ux:sections>
+        <ux:footer>
+            <m:OverflowToolbar>
+                <m:ToolbarSpacer />
+                 <m:Button type="Emphasized" text="{i18n>dwn}" press="downloadTemplate" />
+                <m:Button  id="Save"  type="Accept" text="{i18n>Save}" press="saveComponent" visible="false"/>
+                 <u:FileUploader id="FileUploaderId" sameFilenameAllowed="true" iconOnly="false" buttonOnly="true" visible="false"  icon="sap-icon://upload" iconFirst="true" style="Accept" change="uploadData" />
+            </m:OverflowToolbar>
+        </ux:footer>
+    </ux:ObjectPageLayout>
+
+</mvc:View>

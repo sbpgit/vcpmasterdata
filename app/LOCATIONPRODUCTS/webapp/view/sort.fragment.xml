@@ -1,0 +1,18 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <ViewSettingsDialog
+        confirm=".onSortConfirm">
+        <sortItems>
+            <ViewSettingsItem key="Location" text="Location "/>
+            <ViewSettingsItem key="Location Description" text="Location Description"/>
+            <ViewSettingsItem key="Product" text="Product"/>
+            <ViewSettingsItem key="Lot Size Key" text="Lot Size Key"/>
+            <ViewSettingsItem key="Product Description" text="Product Description"/>
+            <ViewSettingsItem key="Lot Size" text="Lot Size"/>
+            <ViewSettingsItem key="Procurement Type" text="Procurement Type"/>
+            <ViewSettingsItem key="Planning Strategy" text="Planning Strategy"/>
+             
+        </sortItems>
+    </ViewSettingsDialog>
+</core:FragmentDefinition>

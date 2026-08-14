@@ -1,0 +1,92 @@
+<core:FragmentDefinition xmlns:macros="sap.fe.macros" xmlns:layout="sap.ui.layout" xmlns:form="sap.ui.layout.form" xmlns="sap.m" xmlns:core="sap.ui.core">
+    <Dialog title="Product Details" verticalScrolling="false" class="sapUiContentPadding"  titleAlignment="Start" width="auto" height="500px">
+        <VBox>
+            <!-- SimpleForm -->
+            <form:SimpleForm width="700px" minWidth="400px">
+                <form:content>
+                    <layout:Grid defaultSpan="XL3 L3 M6 S12">
+                        
+
+                        <VBox>
+                            <Label text="{i18n>prdmodelrange} :" />
+                            <Text text="{oGModel>/prodModel}" />
+                        </VBox>
+
+                        <VBox>
+                            <Label text="{i18n>prdmidrange} :" />
+                            <Text text="{oGModel>/prodMidRng}" />
+                        </VBox>
+
+                        <!-- <VBox>
+                            <Label text="Prod_Type :" />
+                            <Text text="{oGModel>/prodType}" />
+                        </VBox> -->
+
+                        <VBox>
+                            <Label text="Reserve_Field1 :" />
+                            <Text text="{oGModel>/ResField1}" />
+                        </VBox>
+
+                        <VBox>
+                            <Label text="Reserve_Field2 :" />
+                            <Text text="{oGModel>/ResField2}" />
+                        </VBox>
+
+                        <VBox>
+                            <Label text="Reserve_Field3 :" />
+                            <Text text="{oGModel>/ResField3}" />
+                        </VBox>
+
+                        <VBox>
+                            <Label text="Reserve_Field4 :" />
+                            <Text text="{oGModel>/ResField4}" />
+                        </VBox>
+
+                        <VBox>
+                            <Label text="Reserve_Field5 :" />
+                            <Text text="{oGModel>/ResField5}" />
+                        </VBox>
+                    </layout:Grid>
+                </form:content>
+            </form:SimpleForm>
+
+            <!-- Table -->
+            <!-- <VBox   ></VBox> -->
+            <Text text="Locations" class="headerText" />
+            <SearchField id="SearchforLoc" liveChange="onSearchForLoc" placeholder="Locations " class="sapUiTinyMargin"/>
+            <Table id="LocTableCPC" mode="None" 
+                   items="{path: '/aItems'}" 
+                   width="700px" 
+                   growing="true" 
+                   growingScrollToLoad="true" 
+                   sticky="ColumnHeaders" 
+                   class="headerText"
+                   visibleRowCount="5">
+            
+                <columns>
+                    <Column hAlign="Begin">
+                    </Column>
+                    <!-- <Column>
+                        <Label text="Location Desc" />
+                    </Column> -->
+                </columns>
+                <items>
+                  <ColumnListItem>
+                        <cells>
+                            <ObjectIdentifier title="{LOCATION_ID}" text="{LOCATION_DESC}" />
+                            <!-- <Text text="{LOCATION_ID}" />
+                            <Text text="{LOCATION_DESC}" /> -->
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </VBox>
+        
+        
+
+        <endButton>
+            <Button text="Close" type="Reject" press="onClose" />
+        </endButton>
+        
+    </Dialog>
+</core:FragmentDefinition>

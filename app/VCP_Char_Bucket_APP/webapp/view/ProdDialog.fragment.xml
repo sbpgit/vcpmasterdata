@@ -1,0 +1,25 @@
+
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <SelectDialog
+        id="prodSlctListCB"
+        title="{i18n>prod}"
+        rememberSelections="true"
+        search="handleSearch"
+        liveChange="handleSearch"
+        confirm="handleSelection"
+        cancel="handleClose"
+        contentWidth="200px"
+        items="{/aItems}"
+        selectionChange="handleSelection"
+        growing="false"
+    >
+        <StandardListItem
+            title="{PRODUCT_ID}"
+            description="{PROD_DESC}"
+            type="Active"
+        />
+    </SelectDialog>
+</core:FragmentDefinition>

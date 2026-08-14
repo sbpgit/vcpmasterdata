@@ -1,0 +1,42 @@
+<core:FragmentDefinition xmlns="sap.m" displayBlock="true" 
+                         xmlns:u="sap.ui.unified" xmlns:core="sap.ui.core">
+    <Dialog contentWidth="40%" id="idSettingsFrag1" class="sapUiContentPadding" 
+            title="View Settings">
+        <content>
+         <IconTabBar id="idIconTabBar1LP" class="sapUiResponsiveContentPadding">
+                <items>
+                <IconTabFilter id="columnsTab1LP" text="Columns">
+            <List id="idList1LP" mode="MultiSelect" headerText="Columns" 
+                  items="{settingsModel>/items}">
+                <items>
+                    <StandardListItem selected="{settingsModel>select}" title="{settingsModel>name}" />
+                </items>
+            </List>
+             </IconTabFilter>
+             <IconTabFilter id="sortTab1LP" text="Sort">
+                        <VBox>
+                            <Label text="Sort By" class="sapUiTinyMarginBottom"/>
+                            <Select id="sortField1LP" 
+                                items="{settingsModel>/sortItems}">
+                                <core:Item key="{settingsModel>key}" text="{settingsModel>name}" />
+                            </Select>
+                            
+                            <Label text="Sort Order" class="sapUiTinyMarginTop sapUiTinyMarginBottom"/>
+                            <RadioButtonGroup id="sortOrder1LP" columns="2" select="onSortOrderSelect">
+                                <RadioButton id="ascending1LP" text="Ascending" selected="true"/>
+                                <RadioButton id="descending1LP" text="Descending"/>
+                            </RadioButtonGroup>
+                        </VBox>
+                    </IconTabFilter>
+                </items>
+            </IconTabBar>
+        </content>
+        <beginButton>
+            <Button id="btn11LP" text="Ok" type="Emphasized" press="onOk"/>
+        </beginButton>
+        <endButton>
+            <Button text="Cancel" press="onCancel"/>
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>
+

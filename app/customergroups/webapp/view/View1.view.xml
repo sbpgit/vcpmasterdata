@@ -1,0 +1,208 @@
+<mvc:View controllerName="vcpapp.customergroups.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns:layout="sap.ui.layout" 
+      xmlns:t="sap.ui.table"
+    xmlns:ux="sap.uxap"
+     xmlns:m="sap.m"
+    xmlns="sap.m">
+    <Page id="pageCG">
+
+   
+     <ux:ObjectPageLayout id="ObjectPageLayoutCG" headerContentPinned="true" showTitleInHeaderContent="false" >
+
+     <ux:headerTitle>
+            <ux:ObjectPageDynamicHeaderTitle visible="true">
+            	<ux:expandedHeading>
+						<!-- <HBox>
+							<m:VariantManagement id="idMatListCG" select="handleSelectPress" save="onCreate"	manage="onManage" supportFavorites="false" 
+							showFooter="true"	popoverTitle="My Views" items="{path: '/items12'}" creationAllowed="true" 
+							supportPublic="true" supportApplyAutomatically="false" manageCancel="onManageCancel" cancel="onNameCancel" visible="true" >
+							<items>
+							<m:VariantItem key="{VARIANTID}" text="{VARIANTNAME}"  author="{USER}" visible="true" 
+							remove="{path:'REMOVE', formatter:'.formatter.formatRemove'}" sharing="{path:'SCOPE', formatter:'.formatter.formatScope'}"
+							changeable="{path:'CHANGE', formatter:'.formatter.formatChange'}" rename="false" enabled="{path:'ENABLE', formatter:'.formatter.formatEnable'}"/>
+								</items>
+						</m:VariantManagement>
+						</HBox> -->
+					</ux:expandedHeading>
+					<ux:snappedHeading>
+					</ux:snappedHeading>
+					<ux:navigationActions>
+						<Button class="classHdr" icon="sap-icon://sys-help" id="idNavCG" press="onNavPress" type="Emphasized" tooltip="Help Document"/>
+					</ux:navigationActions>
+            </ux:ObjectPageDynamicHeaderTitle>
+        </ux:headerTitle>
+
+        <ux:headerContent>
+        <layout:VerticalLayout >
+        <Label text="" labelFor="idSearchCG"/>
+        <SearchField liveChange="onSearch" class="sapUiMediumMarginEnd" id="idSearchCG" width="300px" placeholder="CustomerGroup/ Description "/>
+        </layout:VerticalLayout>
+
+        <layout:VerticalLayout>
+        <Label text="Customer Group" id="idLocCG" labelFor="idMultiInputCG"/>
+        <MultiInput id="idMultiInputCG" width="300px" class="sapUiMediumMarginEnd" valueHelpRequest=".onValueHelpRequested"/>
+        </layout:VerticalLayout>
+
+        <layout:VerticalLayout >
+        <Label text="" labelFor="idGoCG"/>
+        <Button text="Go" id="idGoCG" class="sapUiTinyMarginEnd" press="onGo" type="Emphasized"/>
+        </layout:VerticalLayout>
+
+        <layout:VerticalLayout>
+        <Label text="" labelFor="idResetCG"/>
+        <Button text="Reset" id="idResetCG" press="onReset" type="Emphasized"/>
+        </layout:VerticalLayout>
+        </ux:headerContent>
+
+        <ux:ObjectPageSection showTitle="false" >
+        <ux:ObjectPageSubSection showTitle="false" >  
+
+                  <t:Table
+                                id="idTableCG"
+                                rows="{path: '/getCustgroup'}"
+                               rowsUpdated="onReviewsLoaded"
+                                selectionMode="None"
+                                enableColumnReordering="true"
+                                alternateRowColors="false"
+                                class="sapUiSizeCompact">
+                        <t:extension>
+                                <OverflowToolbar>
+                                    <Title text="Customer Groups{viewModel>/tableCount}" level="H3" />
+                                    <ToolbarSpacer/>
+                                    <!-- <Button text="Export to Excel" icon="sap-icon://excel-attachment" press=".onExportExcel"/> -->
+                                    <Button icon="sap-icon://action-settings" press="onSettings"/>
+                                </OverflowToolbar>
+                            </t:extension>
+                                <t:columns>
+                                    <!-- Configurable Product -->
+              <t:Column
+    sortProperty="CUSTOMER_GROUP"
+    filterProperty="CUSTOMER_GROUP"
+>
+    <t:label>
+        <Label text="Customer Group" />
+    </t:label>
+    <t:template>
+        <Text text="{CUSTOMER_GROUP}"></Text>
+    </t:template>
+</t:Column>
+
+                                    <t:Column sortProperty="CUSTOMER_DESC" filterProperty="CUSTOMER_DESC"  >
+                                        <Label text="Description" />
+                                        <t:template>
+                                        <Text text="{CUSTOMER_DESC}"></Text>
+                                        </t:template>
+                                    </t:Column>
+                                       <t:Column sortProperty="AUTH_GROUP" filterProperty="AUTH_GROUP" >
+                                        <Label text="Authorization Group" />
+                                        <t:template>
+                                             <Text text="{AUTH_GROUP}"></Text>
+                                        </t:template>
+                                    </t:Column>
+                                       <t:Column sortProperty="RESERVE_FIELD1" filterProperty="RESERVE_FIELD1" >
+                                        <Label text="Reserve Field1" />
+                                        <t:template>
+                                             <Text text="{RESERVE_FIELD1}"></Text>
+                                        </t:template>
+                                    </t:Column>
+                                       <t:Column sortProperty="RESERVE_FIELD2" filterProperty="RESERVE_FIELD2" >
+                                        <Label text="Reserve Field2" />
+                                        <t:template>
+                                             <Text text="{RESERVE_FIELD2}"></Text>
+                                        </t:template>
+                                    </t:Column>
+                                       <t:Column sortProperty="RESERVE_FIELD3" filterProperty="RESERVE_FIELD3" >
+                                        <Label text="Reserve Field3" />
+                                        <t:template>
+                                             <Text text="{RESERVE_FIELD3}"></Text>
+                                        </t:template>
+                                    </t:Column>
+                                     <t:Column sortProperty="RESERVE_FIELD4" filterProperty="RESERVE_FIELD4" >
+                                        <Label text="Reserve Field4" />
+                                        <t:template>
+                                             <Text text="{RESERVE_FIELD4}"></Text>
+                                        </t:template>
+                                    </t:Column>
+                                     <t:Column sortProperty="RESERVE_FIELD5" filterProperty="RESERVE_FIELD5" >
+                                        <Label text="Reserve Field5" />
+                                        <t:template>
+                                             <Text text="{RESERVE_FIELD5}"></Text>
+                                        </t:template>
+                                    </t:Column>
+
+                                </t:columns>
+                            </t:Table>
+
+
+
+        <!-- <Table id="idTableCG" items="{/getCustgroup}"  sticky="ColumnHeaders">
+            <headerToolbar>
+                <OverflowToolbar class="customToolbar">
+                    <content>
+                        <Title text="Customer Groups" id="idTitleCG" level="H1"/>
+                        <ToolbarSpacer />
+
+                        <Button icon="sap-icon://action-settings" press="onSettings"></Button>
+
+                        <OverflowToolbarMenuButton tooltip="Export" type="Transparent" text="Export" buttonMode="Split" icon="sap-icon://excel-attachment" defaultAction="onDownload" useDefaultActionOnly="true">
+							<menu>
+								<Menu itemSelected="onMenuAction">
+									<MenuItem text="Export" />
+									<MenuItem text="Export As..." />
+								</Menu>
+							</menu>
+						</OverflowToolbarMenuButton>
+
+                    </content>
+                </OverflowToolbar>
+            </headerToolbar>
+            <columns>
+                <Column>
+                    <Text text="Customer Group"/>
+                </Column>
+                <Column minScreenWidth="Tablet" demandPopin="true">
+                    <Text text="Description"/>
+                </Column>
+                <Column minScreenWidth="Tablet" demandPopin="true">
+                    <Text text="Authorization Group" />
+                </Column>
+                <Column minScreenWidth="Tablet" demandPopin="true">
+                    <Text text="Reserve Field1"/>
+                </Column>
+                <Column minScreenWidth="Tablet" demandPopin="true">
+                    <Text text="Reserve Field2"/>
+                </Column>
+                <Column minScreenWidth="Tablet" demandPopin="true">
+                    <Text text="Reserve Field3"/>
+                </Column>
+                <Column minScreenWidth="Tablet" demandPopin="true">
+                    <Text text="Reserve Field4"/>
+                </Column>
+                <Column minScreenWidth="Tablet" demandPopin="true">
+                    <Text text="Reserve Field5"/>
+                </Column>
+
+
+
+            </columns>
+            <items>
+                <ColumnListItem>
+                    <Text text="{CUSTOMER_GROUP}"></Text>
+                    <Text text="{CUSTOMER_DESC}"></Text>
+                    <Text text="{AUTH_GROUP}"></Text>
+                    <Text text="{RESERVE_FIELD1}"></Text>
+                    <Text text="{RESERVE_FIELD2}"></Text>
+                    <Text text="{RESERVE_FIELD3}"></Text>
+                    <Text text="{RESERVE_FIELD4}"></Text>
+                    <Text text="{RESERVE_FIELD5}"></Text>
+
+                </ColumnListItem>
+            </items>
+        </Table> -->
+        </ux:ObjectPageSubSection>
+        </ux:ObjectPageSection>
+        </ux:ObjectPageLayout>
+    </Page>
+</mvc:View>

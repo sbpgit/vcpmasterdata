@@ -1,0 +1,253 @@
+<mvc:View controllerName="vcpapp.location.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns:t="sap.ui.table"
+    xmlns:layout="sap.ui.layout" 
+    xmlns:ux="sap.uxap"
+    xmlns:m="sap.m"
+    xmlns="sap.m">
+    <Page id="pageLOC" showHeader="false">
+    
+       <ux:ObjectPageLayout id="ObjectPageLayoutLOC" headerContentPinned="true" showTitleInHeaderContent="false" >
+       
+
+       <ux:headerTitle>
+            <ux:ObjectPageDynamicHeaderTitle visible="true">
+            	<ux:expandedHeading>
+						<!-- <HBox>
+							<m:VariantManagement id="idMatList123LOC" select="handleSelectPress" save="onCreate"	manage="onManage" supportFavorites="false" 
+							showFooter="true"	popoverTitle="My Views" items="{path: '/items12'}" creationAllowed="true" 
+							supportPublic="true" supportApplyAutomatically="false" manageCancel="onManageCancel" cancel="onNameCancel" visible="true" >
+							<items>
+							<m:VariantItem key="{VARIANTID}" text="{VARIANTNAME}"  author="{USER}" visible="true" 
+							remove="{path:'REMOVE', formatter:'.formatter.formatRemove'}" sharing="{path:'SCOPE', formatter:'.formatter.formatScope'}"
+							changeable="{path:'CHANGE', formatter:'.formatter.formatChange'}" rename="false" enabled="{path:'ENABLE', formatter:'.formatter.formatEnable'}"/>
+								</items>
+						</m:VariantManagement>
+						</HBox> -->
+					</ux:expandedHeading>
+					<ux:snappedHeading>
+					</ux:snappedHeading>
+					<ux:navigationActions>
+						<Button class="classHdr" icon="sap-icon://sys-help" id="idNav3LOC" press="onNavPress" type="Emphasized" tooltip="Help Document"/>
+					</ux:navigationActions>
+
+              
+            </ux:ObjectPageDynamicHeaderTitle>
+        </ux:headerTitle>
+
+        <ux:headerContent>
+        <layout:VerticalLayout >
+        <Label text="" labelFor="idSearchLOC"/>
+        <SearchField liveChange="onSearch" class="sapUiMediumMarginEnd" id="idSearchLOC" width="300px" placeholder="Location  "/>
+        </layout:VerticalLayout>
+        <layout:VerticalLayout>
+        <Label text="Location" labelFor="idMultiInput1LOC"/>
+        <MultiInput id="idMultiInput1LOC" class="sapUiMediumMarginEnd" width="300px" valueHelpRequest=".onValueHelpRequested1"/>
+        </layout:VerticalLayout>
+        <layout:VerticalLayout >
+        <Label text="Location Type" labelFor="idMultiInput2LOC"/>
+        <MultiInput id="idMultiInput2LOC" class="sapUiMediumMarginEnd" width="300px" valueHelpRequest=".onValueHelpRequested2"/>
+        </layout:VerticalLayout>
+        <layout:VerticalLayout >
+        <Label text="" labelFor="idGoLOC"/>
+        <Button text="Go" id="idGo" class="sapUiTinyMarginEnd" press="onGo" type="Emphasized"/>
+        </layout:VerticalLayout>
+        <layout:VerticalLayout>
+        <Label text="" labelFor="idResetLOC"/>
+        <Button text="Reset" id="idResetLOC" press="onReset" type="Emphasized"/>
+        </layout:VerticalLayout>
+        </ux:headerContent>
+
+        <ux:ObjectPageSection showTitle="false" >
+        <ux:ObjectPageSubSection showTitle="false" >
+
+          <t:Table
+                                id="idTableLOC"
+                                rows="{path: '/getLocation'}"
+                               rowsUpdated="onReviewsLoaded"
+                                selectionMode="None"
+                                enableColumnReordering="true"
+                                alternateRowColors="false"
+                                class="sapUiSizeCompact">
+                        <t:extension>
+                                <OverflowToolbar>
+                                    <Title text="Location{viewModel>/tableCount}" level="H3" />
+                                    <ToolbarSpacer/>
+                                    <!-- <Button text="Export to Excel" icon="sap-icon://excel-attachment" press=".onExportExcel"/> -->
+                                    <Button icon="sap-icon://action-settings" press="onSettings"/>
+                                </OverflowToolbar>
+                            </t:extension>
+                                <t:columns>
+                                    <!-- Configurable Product -->
+              <t:Column
+    sortProperty="LOCATION_ID"
+    filterProperty="LOCATION_ID"
+    
+>
+    <t:label>
+        <Label text="Location" />
+    </t:label>
+    <t:template>
+        <Text text="{LOCATION_ID}"></Text>
+    </t:template>
+</t:Column>
+
+                                    <t:Column sortProperty="LOCATION_DESC" filterProperty="LOCATION_DESC" >
+                                        <Label text="Location Description" />
+                                        <t:template>
+                                        <Text text="{LOCATION_DESC}"></Text>
+                                        </t:template>
+                                    </t:Column>
+                                    <t:Column sortProperty="LOCATION_TYPE" filterProperty="LOCATION_TYPE" >
+                                        <Label text="Location Type" />
+                                        <t:template>
+                                           <Text text="{LOCATION_TYPE}"></Text>
+                                        </t:template>
+                                    </t:Column>
+ 
+                                
+                                    <t:Column sortProperty="LATITUDE" filterProperty="LATITUDE" >
+                                        <Label text="Latitude" />
+                                        <t:template>
+                                             <Text text="{LATITUDE}"></Text>
+                                        </t:template>
+                                    </t:Column>
+                                       <t:Column sortProperty="LONGITUTE" filterProperty="LONGITUTE" >
+                                        <Label text="Longitude" />
+                                        <t:template>
+                                             <Text text="{LONGITUTE}"></Text>
+                                        </t:template>
+                                    </t:Column>
+                                       <t:Column sortProperty="AUTH_GROUP" filterProperty="AUTH_GROUP" >
+                                        <Label text="Authorization Group" />
+                                        <t:template>
+                                             <Text text="{AUTH_GROUP}"></Text>
+                                        </t:template>
+                                    </t:Column>
+                                       <t:Column sortProperty="RESERVE_FIELD1" filterProperty="RESERVE_FIELD1" >
+                                        <Label text="Reserve Field1" />
+                                        <t:template>
+                                             <Text text="{RESERVE_FIELD1}"></Text>
+                                        </t:template>
+                                    </t:Column>
+                                       <t:Column sortProperty="RESERVE_FIELD2" filterProperty="RESERVE_FIELD2" >
+                                        <Label text="Reserve Field2" />
+                                        <t:template>
+                                             <Text text="{RESERVE_FIELD2}"></Text>
+                                        </t:template>
+                                    </t:Column>
+                                       <t:Column sortProperty="RESERVE_FIELD3" filterProperty="RESERVE_FIELD3" >
+                                        <Label text="Reserve Field3" />
+                                        <t:template>
+                                             <Text text="{RESERVE_FIELD3}"></Text>
+                                        </t:template>
+                                    </t:Column>
+                                     <t:Column sortProperty="RESERVE_FIELD4" filterProperty="RESERVE_FIELD4" >
+                                        <Label text="Reserve Field4" />
+                                        <t:template>
+                                             <Text text="{RESERVE_FIELD4}"></Text>
+                                        </t:template>
+                                    </t:Column>
+                                     <t:Column sortProperty="RESERVE_FIELD5" filterProperty="RESERVE_FIELD5" >
+                                        <Label text="Reserve Field5" />
+                                        <t:template>
+                                             <Text text="{RESERVE_FIELD5}"></Text>
+                                        </t:template>
+                                    </t:Column>
+
+                                </t:columns>
+                            </t:Table>
+        
+          <!-- <Table id="idTableLOC" items="{/getLocation}"  sticky="ColumnHeaders">
+            <headerToolbar>
+                <OverflowToolbar class="customToolbar" id="idToolbarLOC">
+                    <content>
+                        <Title text="Locations" id="idTitleLOC" level="H1" wrapping= "true"/>
+                        <ToolbarSpacer />
+
+                        <Button icon="sap-icon://action-settings" press="onSettings"></Button>
+                        <Button icon="sap-icon://sort" press="onSort"></Button>
+                        <OverflowToolbarMenuButton tooltip="Export" type="Transparent" text="Export" buttonMode="Split" icon="sap-icon://excel-attachment" defaultAction="onDownload" useDefaultActionOnly="true">
+							<menu>
+								<Menu itemSelected="onMenuAction">
+									<MenuItem text="Export" />
+									<MenuItem text="Export As..." />
+								</Menu>
+							</menu>
+						</OverflowToolbarMenuButton>
+
+                    </content>
+                </OverflowToolbar>
+            </headerToolbar>
+            <columns>
+                <Column >
+                    <Text text="Location"/>
+                   
+                </Column>
+
+                <Column minScreenWidth="Tablet" demandPopin="true">
+                    <Text text="Location Description"/>
+                </Column>
+
+                <Column minScreenWidth="Tablet" demandPopin="true">
+                    <Text text="Location Type"/>
+                </Column>
+
+                <Column minScreenWidth="Tablet" demandPopin="true">
+                    <Text text="Latitude"/>
+                </Column>
+
+                <Column minScreenWidth="Tablet" demandPopin="true">
+                    <Text text="Longitude"/>
+                </Column>
+
+                <Column minScreenWidth="Tablet" demandPopin="true">
+                    <Text text="Authorization Group" />
+                </Column>
+
+                <Column minScreenWidth="Tablet" demandPopin="true">
+                    <Text text="Reserve Field1"/>
+                </Column>
+
+                <Column minScreenWidth="Tablet" demandPopin="true">
+                    <Text text="Reserve Field2"/>
+                </Column>
+
+                <Column minScreenWidth="Tablet" demandPopin="true">
+                    <Text text="Reserve Field3"/>
+                </Column>
+
+                <Column minScreenWidth="Tablet" demandPopin="true">
+                    <Text text="Reserve Field4"/>   
+                </Column>
+
+                <Column minScreenWidth="Tablet" demandPopin="true">
+                    <Text text="Reserve Field5"/>
+                </Column>
+
+            </columns>
+            <items>
+                <ColumnListItem>
+                    <Text text="{LOCATION_ID}"></Text>
+                    <Text text="{LOCATION_DESC}"></Text>
+                    <Text text="{LOCATION_TYPE}"></Text>
+                    <Text text="{LATITUDE}"></Text>
+                    <Text text="{LONGITUTE}"></Text>
+                    <Text text="{AUTH_GROUP}"></Text>
+                    <Text text="{RESERVE_FIELD1}"></Text>
+                    <Text text="{RESERVE_FIELD2}"></Text>
+                    <Text text="{RESERVE_FIELD3}"></Text>
+                    <Text text="{RESERVE_FIELD4}"></Text>
+                    <Text text="{RESERVE_FIELD5}"></Text>
+
+                </ColumnListItem>
+            </items>
+        </Table> -->
+
+        </ux:ObjectPageSubSection>
+        </ux:ObjectPageSection>
+        </ux:ObjectPageLayout>
+
+    </Page>
+</mvc:View>

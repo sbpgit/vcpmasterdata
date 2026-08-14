@@ -1,0 +1,220 @@
+<!-- <mvc:View controllerName="vcpapp.vcpallproducts.controller.Home"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+        <content />
+    </Page>
+</mvc:View> -->
+<mvc:View controllerName="vcpapp.vcpallproducts.controller.Home" xmlns:layout="sap.ui.layout" xmlns:t="sap.ui.table" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form" xmlns:ux="sap.uxap" xmlns:mvc="sap.ui.core.mvc" displayBlock="true" xmlns="sap.m" xmlns:m="sap.m">
+    <ux:ObjectPageLayout id="ObjectPageLayoutPRD" headerContentPinned="true" showTitleInHeaderContent="false">
+        <ux:headerTitle>
+            <ux:ObjectPageDynamicHeaderTitle visible="true">
+            <ux:expandedHeading>
+                        <!-- <HBox>
+                            <m:VariantManagement id="idMatList123PRD" select="handleSelectPress" save="onCreate"    manage="onManage" supportFavorites="false"
+                            showFooter="true"   popoverTitle="My Views" items="{path: '/items12'}" creationAllowed="true"
+                            supportPublic="true" supportApplyAutomatically="false" manageCancel="onManageCancel" cancel="onNameCancel" visible="true" >
+                            <items>
+                            <m:VariantItem key="{VARIANTID}" text="{VARIANTNAME}"  author="{USER}" visible="true"
+                            remove="{path:'REMOVE', formatter:'.formatter.formatRemove'}" sharing="{path:'SCOPE', formatter:'.formatter.formatScope'}"
+                            changeable="{path:'CHANGE', formatter:'.formatter.formatChange'}" rename="false" enabled="{path:'ENABLE', formatter:'.formatter.formatEnable'}"/>
+                                </items>
+                        </m:VariantManagement>
+                        </HBox> -->
+                    </ux:expandedHeading>
+                    <ux:snappedHeading>
+                    </ux:snappedHeading>
+                    <ux:navigationActions>
+                        <Button class="classHdr" icon="sap-icon://sys-help" id="idNav3PRD" press="onNavPress" type="Emphasized" tooltip="Help Document"/>
+                    </ux:navigationActions>
+               
+             
+ 
+            </ux:ObjectPageDynamicHeaderTitle>
+        </ux:headerTitle>
+         <ux:headerContent>
+         <layout:VerticalLayout >
+                               <Label text="Search" />
+                        <SearchField id="idSearchPRD" class="sapUiMediumMarginEnd" width="300px" liveChange="onSearch" placeholder="Product Details" />
+        </layout:VerticalLayout>
+        <layout:VerticalLayout>
+   <Label id="ProdPRD" text="Product" />
+                        <MultiInput id="prodInputPRD" class="sapUiMediumMarginEnd" width="300px" tokenUpdate="tokenChange"
+                          placeholder="Product" valueHelpRequest="handleValueHelp" />
+        </layout:VerticalLayout>
+        <layout:VerticalLayout >
+      <Label id="PtypePRD" text="Product Type" />
+                        <Select id="prodTypePRD" change="onSelProdType" items="{path: '/prodTypeItems'}" class="sapUiMediumMarginEnd" selectedKey="All" >
+                        <core:Item key="{PROD_TYPE}" text="{PROD_TYPE}" />
+                </Select>
+        </layout:VerticalLayout>
+        <layout:VerticalLayout >
+     <Label text="" />
+                            <Button id="idDataPRD" text="Go" type="Emphasized" class="sapUiTinyMarginEnd" press="onGetData" />
+        </layout:VerticalLayout>
+        <layout:VerticalLayout>
+     <Label text="" />
+                            <Button id="idResetPRD" text="Reset" type="Default"  press="onResetPress" class="resetBtn"/>
+        </layout:VerticalLayout>
+ 
+       
+        </ux:headerContent>
+        <!-- <ux:sections> -->
+            <ux:ObjectPageSection showTitle="false">
+                <!-- <ux:subSections> -->
+                    <ux:ObjectPageSubSection showTitle="false">
+                        <!-- <ux:blocks> -->
+                            <!-- <VBox> -->
+                                <!-- <Table id="prodListPRD" items="{path: '/results', sorter: { path: 'PRODUCT_ID' }}" sticky="ColumnHeaders" growing="true" growingThreshold="500">
+                                    <columns>
+                                     <Column hAlign="Left" vAlign="Middle">
+                                            <Text text="Configurable Product" />
+                                        </Column>
+                                        <Column hAlign="Left" vAlign="Middle">
+                                            <Text text="{i18n>prod}" />
+                                        </Column>
+                                        <Column minScreenWidth="Tablet" demandPopin="true" hAlign="Left" vAlign="Middle">
+                                            <Text text="{i18n>proddesc}" />
+                                        </Column>
+                                        <Column minScreenWidth="Tablet" demandPopin="true" hAlign="Left" vAlign="Middle">
+                                            <Text text="{i18n>prodfam}" />
+                                        </Column>
+                                        <Column minScreenWidth="Tablet" demandPopin="true" hAlign="Left" vAlign="Middle">
+                                            <Text text="{i18n>prodgrp}" />
+                                        </Column>
+                                        <Column minScreenWidth="Tablet" demandPopin="true" hAlign="Left" vAlign="Middle">
+                                            <Text text="{i18n>prodmidrange}" />
+                                        </Column>
+                                        <Column minScreenWidth="Tablet" demandPopin="true" hAlign="Left" vAlign="Middle">
+                                            <Text text="{i18n>prodmdl}" />
+                                        </Column>
+                                        <Column minScreenWidth="Tablet" demandPopin="true" hAlign="Left" vAlign="Middle">
+                                            <Text text="{i18n>prodseries}" />
+                                        </Column>
+                                        <Column minScreenWidth="Tablet" demandPopin="true" hAlign="Left" vAlign="Middle">
+                                            <Text text="{i18n>prodtype}" />
+                                        </Column>
+                                    </columns>
+                                    <items>
+                                        <ColumnListItem id="_IDGenColumnListItem1PRD">
+                                            <cells>
+                                            <ObjectIdentifier title="{REF_PRODID}" />
+                                                <ObjectIdentifier title="{PRODUCT_ID}" />
+                                                <Text text="{PROD_DESC}" />
+                                                <Text text="{PROD_FAMILY}" />
+                                                <Text text="{PROD_GROUP}" />
+                                                <Text text="{PROD_MDLRANGE}" />
+                                                <Text text="{PROD_MODEL}" />
+                                                <Text text="{PROD_SERIES}" />
+                                                <Text text="{PROD_TYPE}" />
+                                            </cells>
+                                        </ColumnListItem>
+                                    </items>
+                                </Table> -->
+                    <t:Table
+                                id="prodListPRD"
+                                rows="{path: '/results', sorter: { path: 'PRODUCT_ID' }}"
+                                rowsUpdated="onUpdateCount"
+                                selectionMode="None"
+                                enableColumnReordering="true"
+                                alternateRowColors="false"
+                                class="sapUiSizeCompact">
+                        <t:extension>
+                                <OverflowToolbar>
+                                    <Title text="Product Master List {viewModel>/tableCount}" level="H3" />
+                                    <ToolbarSpacer/>
+                                    <Button icon="sap-icon://action-settings" press="onSettings"/>
+                                </OverflowToolbar>
+                            </t:extension>
+                                <t:columns>
+                                   
+                                    <!-- Product -->
+                                    <t:Column sortProperty="PRODUCT_ID" filterProperty="PRODUCT_ID" width="12rem" >
+                                        <Label text="{i18n>prod}" />
+                                        <t:template>
+                                                <HBox>
+
+            <!-- Hyperlink when PROD_TYPE = KMAT -->
+            <Link
+                text="{PRODUCT_ID}"
+                visible="{= ${PROD_TYPE} === 'KMAT' }"
+                press=".onKmatProductPress"/>
+
+            <!-- Normal text for other product types -->
+            <Text
+                text="{PRODUCT_ID}"
+                visible="{= ${PROD_TYPE} !== 'KMAT' }"/>
+
+        </HBox>
+                                            <!-- <Text text="{PRODUCT_ID}" /> -->
+                                        </t:template>
+                                    </t:Column>
+ 
+                                    <!-- Product Description -->
+                                    <t:Column sortProperty="PROD_DESC" filterProperty="PROD_DESC" width="15rem">
+                                        <Label text="{i18n>proddesc}" />
+                                        <t:template>
+                                            <Text text="{PROD_DESC}" />
+                                        </t:template>
+                                    </t:Column>
+ 
+                                    <!-- Product Family -->
+                                    <t:Column sortProperty="PROD_FAMILY" filterProperty="PROD_FAMILY" >
+                                        <Label text="{i18n>prodfam}" />
+                                        <t:template>
+                                            <Text text="{PROD_FAMILY}" />
+                                        </t:template>
+                                    </t:Column>
+ 
+                                    <!-- Product Group -->
+                                    <t:Column sortProperty="PROD_GROUP" filterProperty="PROD_GROUP" >
+                                        <Label text="{i18n>prodgrp}" />
+                                        <t:template>
+                                            <Text text="{PROD_GROUP}" />
+                                        </t:template>
+                                    </t:Column>
+ 
+                                    <!-- Product Midrange -->
+                                    <t:Column sortProperty="PROD_MDLRANGE" filterProperty="PROD_MDLRANGE" >
+                                        <Label text="{i18n>prodmidrange}" />
+                                        <t:template>
+                                            <Text text="{PROD_MDLRANGE}" />
+                                        </t:template>
+                                    </t:Column>
+ 
+                                    <!-- Product Model -->
+                                    <t:Column sortProperty="PROD_MODEL" filterProperty="PROD_MODEL" >
+                                        <Label text="{i18n>prodmdl}" />
+                                        <t:template>
+                                            <Text text="{PROD_MODEL}" />
+                                        </t:template>
+                                    </t:Column>
+ 
+                                    <!-- Product Series -->
+                                    <t:Column sortProperty="PROD_SERIES" filterProperty="PROD_SERIES" >
+                                        <Label text="{i18n>prodseries}" />
+                                        <t:template>
+                                            <Text text="{PROD_SERIES}" />
+                                        </t:template>
+                                    </t:Column>
+ 
+                                    <!-- Product Type -->
+                                    <t:Column sortProperty="PROD_TYPE" filterProperty="PROD_TYPE" >
+                                        <Label text="{i18n>prodtype}" />
+                                        <t:template>
+              
+                                            <Text text="{PROD_TYPE}" />
+                                        </t:template>
+                                    </t:Column>
+                                </t:columns>
+                            </t:Table>
+                               
+                            <!-- </VBox> -->
+                        <!-- </ux:blocks> -->
+                    </ux:ObjectPageSubSection>
+                <!-- </ux:subSections> -->
+            </ux:ObjectPageSection>
+        <!-- </ux:sections> -->
+    </ux:ObjectPageLayout>
+</mvc:View>
+ 
