@@ -258,13 +258,13 @@ sap.ui.define(
           });
         });
         that.aTreeData = [];
-        sClass.forEach(cls => {
+        sClass.forEach((cls, index) => {
           const children = Object.values(mGrouped).filter(k => k.Nclass === cls);
           if (children.length) {
             that.aTreeData.push({
               class: cls,
-              dClass: dClass,
-              children
+              dClass: dClass[index],
+              children: children
             });
           }
         });
