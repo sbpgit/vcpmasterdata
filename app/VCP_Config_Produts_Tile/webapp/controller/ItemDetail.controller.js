@@ -230,50 +230,112 @@ sap.ui.define(
         });
 
       },
+
+      // buildTreeData: function (aFlatData) {
+      //   var sClass = that.byId("ClassNavList").getItems()
+      //   sClass = sClass.map(t => t.getBindingContext().getObject().CLASS_NAME)
+      //   let dClass = that.byId("ClassNavList").getItems().map(t => t.getBindingContext().getObject().CLASS_DESC)
+
+      //   const mGrouped = {};
+
+      //   aFlatData.forEach(item => {
+      //     const key = item.CHAR_NUM;
+
+      //     if (!mGrouped[key]) {
+      //       mGrouped[key] = {
+      //         name: item.CHAR_NAME,
+      //         num: item.CHAR_NUM,
+      //         desc: item.CHAR_DESC,
+      //         Nclass: item.CLASS_NAME,
+
+
+      //         children: []
+      //       };
+      //     }
+      //     mGrouped[key].children.push({
+      //       name: "",
+      //       Cnum: item.CHARVAL_NUM ?? 'No Char Value',
+      //       Cdesc: item.CHARVAL_DESC ?? 'No Char Desc'
+      //     });
+      //   });
+      //   that.aTreeData = [];
+      //   sClass.forEach((cls, index) => {
+      //     const children = Object.values(mGrouped).filter(k => k.Nclass === cls);
+      //     if (children.length) {
+      //       that.aTreeData.push({
+      //         class: cls,
+      //         dClass: dClass[index],
+      //         children: children
+      //       });
+      //     }
+      //   });
+      //   var oModel = new sap.ui.model.json.JSONModel();
+      //   oModel.setData(that.aTreeData);
+      //   that.byId("classTreeTable").setModel(oModel);
+      //   // this.byId("classTreeTable").expandToLevel(2);
+
+      // },
+
+
+
+    
+   
+
+      // 30-12-2026 function added
       buildTreeData: function (aFlatData) {
-        var sClass = that.byId("ClassNavList").getItems()
-        sClass = sClass.map(t => t.getBindingContext().getObject().CLASS_NAME)
-        let dClass = that.byId("ClassNavList").getItems().map(t => t.getBindingContext().getObject().CLASS_DESC)
 
         const mGrouped = {};
 
+        // Step 1: Group data by CLASS_NAME
         aFlatData.forEach(item => {
-          const key = item.CHAR_NUM;
 
-          if (!mGrouped[key]) {
-            mGrouped[key] = {
+          const classKey = item.CLASS_NAME;
+          const charKey = item.CHAR_NUM;
+
+          if (!mGrouped[classKey]) {
+            mGrouped[classKey] = {
+              class: classKey,
+              dClass: item.CLASS_DESC,
+              characteristics: {}
+            };
+          }
+
+          // Step 2: Group characteristics inside each class
+          if (!mGrouped[classKey].characteristics[charKey]) {
+            mGrouped[classKey].characteristics[charKey] = {
               name: item.CHAR_NAME,
               num: item.CHAR_NUM,
               desc: item.CHAR_DESC,
               Nclass: item.CLASS_NAME,
-
-
               children: []
             };
           }
-          mGrouped[key].children.push({
+
+          // Step 3: Add characteristic values
+          mGrouped[classKey].characteristics[charKey].children.push({
             name: "",
-            Cnum: item.CHARVAL_NUM ?? 'No Char Value',
-            Cdesc: item.CHARVAL_DESC ?? 'No Char Desc'
+            Cnum: item.CHARVAL_NUM ?? "No Char Value",
+            Cdesc: item.CHARVAL_DESC ?? "No Char Desc"
           });
+
         });
-        that.aTreeData = [];
-        sClass.forEach((cls, index) => {
-          const children = Object.values(mGrouped).filter(k => k.Nclass === cls);
-          if (children.length) {
-            that.aTreeData.push({
-              class: cls,
-              dClass: dClass[index],
-              children: children
-            });
-          }
-        });
+
+        // Step 4: Build final tree structure
+        that.aTreeData = Object.values(mGrouped).map(cls => ({
+          class: cls.class,
+          dClass: cls.dClass,
+          children: Object.values(cls.characteristics)
+        }));
+
+        // Step 5: Bind JSON Model
         var oModel = new sap.ui.model.json.JSONModel();
         oModel.setData(that.aTreeData);
+
         that.byId("classTreeTable").setModel(oModel);
-        // this.byId("classTreeTable").expandToLevel(2);
 
       },
+
+
       onBindTreeItem: function (getClass) {
         var oTreeData = [];
         var aReadPromises = [];

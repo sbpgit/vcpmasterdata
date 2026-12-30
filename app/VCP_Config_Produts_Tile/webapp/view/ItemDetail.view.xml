@@ -140,15 +140,15 @@
 
                                     <!-- Characteristic -->
                                   <t:Column width="20rem">
-    <Label text="Characteristic Details" />
-    <t:template>
-        <VBox>
-            <Text text="{name}" wrapping="true" />
-            <Text text="{desc}" class="clsBold" wrapping="true" />
-            <!-- <Text text="{num}" /> -->
-        </VBox>
-    </t:template>
-</t:Column>
+                                    <Label text="Characteristic Details" />
+                                    <t:template>
+                                        <VBox>
+                                            <Text text="{name}" wrapping="true" />
+                                            <Text text="{desc}" class="clsBold" wrapping="true" />
+                                            <!-- <Text text="{num}" /> -->
+                                        </VBox>
+                                    </t:template>
+                                </t:Column>
 
                                     <!-- Number -->
                                     <t:Column width="10rem">

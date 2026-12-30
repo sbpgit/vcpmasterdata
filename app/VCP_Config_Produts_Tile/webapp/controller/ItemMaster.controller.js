@@ -275,6 +275,7 @@ sap.ui.define(
         }
         this.byId("prodListCPC").getBinding("items").filter(oFilters);
       },
+
       onReviewsLoaded: function () {
         let oTable = that.byId("prodListCPC");
         let oBinding = oTable.getBinding("items");
@@ -288,6 +289,7 @@ sap.ui.define(
         }
         oViewModel.setProperty("/tableCount", "(" + iTotalItems + ")");
       },
+
       onNavPress: function () {
         if (sap.ushell && sap.ushell.Container && sap.ushell.Container.getService) {
           var oCrossAppNavigator = sap.ushell.Container.getService("CrossApplicationNavigation");
@@ -306,6 +308,7 @@ sap.ui.define(
           sap.m.URLHelper.redirect(url, true);
         }
       },
+
       onLocationValueHelp: function () {
         let classData = this.getOwnerComponent().getModel("Configproducts_model").getData().items || [];
         let allLoc = classData.filter(item => item.LOCATION_ID);
@@ -321,6 +324,7 @@ sap.ui.define(
         }
         this._oLocVH.open();
       },
+
       onLocationSearch: function (oEvent) {
         const sValue = oEvent.getParameter("value");
         const oBinding = oEvent.getSource().getBinding("items");
@@ -331,6 +335,7 @@ sap.ui.define(
         const oFilter = new sap.ui.model.Filter("LOCATION_ID", sap.ui.model.FilterOperator.Contains, sValue);
         oBinding.filter([oFilter]);
       },
+
       onLocationConfirm: function (oEvent) {
         const oSelectedItem = oEvent.getParameter("selectedItem");
         const sLocId = oSelectedItem.getTitle().trim();
@@ -343,6 +348,7 @@ sap.ui.define(
 
         oBinding.filter([oFilter]);
       },
+      
       onLocationCancel: function () {
         this.getModel("oGModel").setProperty("/aLoc", this._aLocBackup || []);
         const oInput = this.byId("idLocVH");

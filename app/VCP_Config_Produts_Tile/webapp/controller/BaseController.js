@@ -52,7 +52,7 @@ sap.ui.define(
                     vUser = (email) ? email : "";
                 }
                  if(!vUser){
-                vUser='null';
+                vUser= 'null';
             }
                 return vUser;
             },
